@@ -6,8 +6,8 @@ Registro dos pedidos de mudança do projeto *Meu Coração é Tecnológico*, con
 
 | Pedido | Data | Resumo | Situação |
 |---|---|---|---|
-| PM-01 | 09/12/2026 | Saída da Enfermagem: Matriz v1 só como meio de teste | Submetido ao docente com o escopo v3.0 |
-| PM-02 | 09/12/2026 | Versão com back-end, mantendo a original como plano B | Submetido ao docente com o escopo v3.0 |
+| PM-01 | 09/12/2026 | Saída da Enfermagem: Matriz v1 só como meio de teste | Submetido ao docente com o escopo v3.0; docente ciente |
+| PM-02 | 09/12/2026 | Versão com back-end, mantendo a original como plano B | Submetido ao docente com o escopo v3.0; docente ciente |
 
 ## PM-01: Matriz v1 só como meio de teste
 
@@ -35,12 +35,8 @@ Registro dos pedidos de mudança do projeto *Meu Coração é Tecnológico*, con
 
 ## Comunicação ao docente
 
-O escopo v3.0, que descreve as duas mudanças, foi submetido ao docente orientador em 09/12/2026. Falta confirmar que o docente foi informado de que a versão com back-end é só para teste e não emite diagnóstico. Texto sugerido para o Gerente de Projeto:
+O escopo v3.0, que descreve as duas mudanças, foi submetido ao docente orientador em 09/12/2026. O docente já sabe que a versão com back-end é só para teste e não emite diagnóstico (confirmado pelo Pedro em 09/12/2026).
 
-> Professor, registramos no escopo v3.0 duas mudanças: a Matriz v1 passou a ser usada só em testes da equipe, depois da saída da Enfermagem, e criamos uma versão com back-end, mantendo a versão original como plano B. A versão com back-end é apenas para teste: classifica só respostas fictícias da equipe, não guarda nenhuma resposta e não emite diagnóstico. O participante continua vendo apenas cenários demonstrativos escolhidos à mão, com o aviso de que não é diagnóstico e de que, em urgência, deve ligar 192.
-
-Depois do envio, anote aqui a data e a resposta do docente.
-
-| Data | Quem informou | Resposta do docente |
+| Data | Quem confirmou | Situação |
 |---|---|---|
-| | | |
+| 09/12/2026 | Pedro | Docente ciente de que a versão com back-end é só para teste e não emite diagnóstico |
