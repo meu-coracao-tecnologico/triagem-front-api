@@ -8,12 +8,14 @@ interface Props {
   children?: ReactNode;
   rodape: ReactNode;
   className?: string;
+  /** Mostra "Cancelar e apagar as respostas" no fim do corpo (Fase 2, seção 1.3). */
+  aoCancelar?: () => void;
 }
 
 const TOTAL = 6;
 
 /** Estrutura das telas internas (guia, seção 6): cabeçalho, progresso, corpo e rodapé. A faixa de teste fica no App. */
-export function Moldura({ numero, titulo, apoio, children, rodape, className }: Props) {
+export function Moldura({ numero, titulo, apoio, children, rodape, className, aoCancelar }: Props) {
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
   // Etapa nova: volta ao topo e leva o foco ao título, para o leitor de tela anunciar a tela.
@@ -44,6 +46,11 @@ export function Moldura({ numero, titulo, apoio, children, rodape, className }: 
         </h1>
         {apoio && <p className="apoio">{apoio}</p>}
         {children}
+        {aoCancelar && (
+          <button type="button" className="cancelar" onClick={aoCancelar}>
+            Cancelar e apagar as respostas
+          </button>
+        )}
       </main>
       <footer className="rodape">{rodape}</footer>
     </div>

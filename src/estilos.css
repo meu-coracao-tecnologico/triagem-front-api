@@ -251,3 +251,44 @@
 .rodape .botao-escuro {
   flex: 1;
 }
+
+/* Cancelar: secundário, perde contraste, não ganha tamanho */
+.cancelar {
+  display: block;
+  min-height: var(--alvo);
+  margin-top: var(--esp-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-tinta-2);
+  font: 400 15px var(--fonte-texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: color var(--transicao);
+}
+.cancelar:hover {
+  color: var(--cor-tinta);
+}
+
+.orientacao {
+  margin: var(--esp-2) 0 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+/* Triagem encerrada: texto centralizado na tela (exceção aprovada no guia, seção 7) */
+.encerrado .corpo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-left: var(--esp-3);
+  padding-right: var(--esp-3);
+  text-align: center;
+}
+.encerrado .apoio {
+  margin-top: var(--esp-2);
+}
+.encerrado .apoio .mono {
+  color: var(--cor-tinta);
+}
