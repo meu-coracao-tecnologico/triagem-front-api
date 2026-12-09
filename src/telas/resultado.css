@@ -1,0 +1,231 @@
+/*
+ * Resultado (guia, seções 7 e 8): tela inteira na cor do cenário.
+ * --c = fundo, --t = texto: papel no verde e no vermelho, tinta no amarelo.
+ */
+
+.resultado-verde { --c: var(--cor-verde); --t: var(--cor-papel); }
+.resultado-amarelo { --c: var(--cor-amarelo); --t: var(--cor-tinta); }
+.resultado-vermelho { --c: var(--cor-vermelho); --t: var(--cor-papel); }
+
+.resultado {
+  background: var(--c);
+  color: var(--t);
+}
+/* Fora da moldura (telas largas) a cor continua */
+body:has(.resultado) {
+  background: var(--c);
+}
+.resultado .marca-simbolo {
+  background: currentColor;
+}
+.resultado .progresso i,
+.resultado .progresso i.feito {
+  background: var(--t);
+  opacity: 0.35;
+}
+.resultado .progresso i.atual {
+  opacity: 1;
+}
+.resultado .rotulo {
+  margin: var(--esp-1) 0 var(--esp-1);
+  font: 400 11px var(--fonte-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.resultado h1 {
+  font-size: 48px;
+}
+.resultado .orientacao {
+  margin-top: var(--esp-3);
+}
+.resultado .rodape {
+  background: var(--c);
+  border-top-color: var(--t);
+}
+.resultado .botao-secundario:hover {
+  background: var(--t);
+  border-color: var(--t);
+  color: var(--c);
+}
+.resultado .nova {
+  flex: 1;
+}
+
+/* Ligar para o SAMU: no vermelho é o único botão cheio (tinta, 64px); no amarelo, contorno */
+.ligar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+  margin-top: var(--esp-2);
+  padding: 0 var(--esp-2);
+  border: var(--borda) solid var(--cor-tinta);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  font: 700 19px var(--fonte-texto);
+  text-decoration: none;
+  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+}
+.ligar .mono {
+  font-size: 26px;
+}
+.ligar:hover {
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+}
+.ligar-cheio {
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+  border-color: var(--cor-papel); /* contorno de 3:1 contra o vermelho (guia, seção 3) */
+}
+.ligar-cheio:hover {
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+}
+/* Foco: ultramar não aparece sobre as cores do cenário; usa a cor do texto */
+.resultado :focus-visible {
+  outline-color: var(--t);
+}
+
+.aviso {
+  margin-top: var(--esp-3);
+  padding: var(--esp-2);
+  border: var(--borda) solid var(--t);
+  border-radius: var(--raio);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.aviso p {
+  margin: 0;
+}
+.aviso .aviso-rotulo {
+  margin-bottom: var(--esp-1);
+  font: 700 11px var(--fonte-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.apagadas {
+  margin: var(--esp-2) 0 0;
+  font-size: 15px;
+}
+
+/* Preparando o cenário: 12 quadros por segundo, tempos da seção 11 do guia */
+.preparo {
+  --encher: var(--dur-encher);
+  --cheio: calc(var(--dur-encher) + 2 * var(--quadro));
+  --espalhar: calc(var(--cheio) + 2 * var(--quadro));
+  --tomar: calc(var(--espalhar) + var(--dur-expandir));
+  position: fixed;
+  top: 28px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  animation: preparo-sobe var(--dur-rasgo) step-end var(--tomar) forwards;
+}
+.preparo-folha {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+}
+.preparo-folha .cabecalho,
+.preparo-folha .corpo {
+  max-width: var(--largura-max);
+}
+.preparo-titulo {
+  margin: 0;
+  font: 900 44px / 0.92 var(--fonte-nome);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.preparo-coracao {
+  position: relative;
+  width: min(62%, 280px);
+  aspect-ratio: 1445 / 2079;
+  margin: var(--esp-6) auto 0;
+}
+/* O coração é uma máscara do símbolo: o fundo é a linha, o nível sobe por dentro */
+.preparo-coracao::before,
+.preparo-nivel {
+  -webkit-mask: url('/simbolo-tinta.svg') center / contain no-repeat;
+  mask: url('/simbolo-tinta.svg') center / contain no-repeat;
+}
+.preparo-coracao::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cor-linha);
+}
+.preparo-nivel {
+  position: absolute;
+  inset: 0;
+}
+.preparo-agua {
+  position: absolute;
+  left: -10%;
+  bottom: -5%;
+  width: 120%;
+  height: 0;
+  background: var(--cor-marca);
+  animation:
+    preparo-encher var(--encher) steps(13) both,
+    preparo-treme calc(3 * var(--quadro)) step-end 0s 4,
+    preparo-troca 1ms step-end var(--cheio) forwards;
+}
+@keyframes preparo-encher {
+  to { height: 110%; }
+}
+/* A linha do nível treme: 3 posições fixas */
+@keyframes preparo-treme {
+  0% { transform: none; }
+  33.33% { transform: translateX(-2px) rotate(2deg); }
+  66.67% { transform: translateX(2px) rotate(-2deg); }
+}
+@keyframes preparo-troca {
+  to { background: var(--c); height: 110%; }
+}
+/* Cheio, segura 2 quadros na cor; depois a cor sai do coração e toma o papel aos trancos */
+.preparo-mancha {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260vmax;
+  height: 260vmax;
+  margin: -130vmax 0 0 -130vmax;
+  border-radius: 58% 42% 55% 45% / 47% 56% 44% 53%;
+  background: var(--c);
+  transform: scale(0);
+  animation: preparo-mancha var(--dur-expandir) step-end var(--espalhar) forwards;
+}
+@keyframes preparo-mancha {
+  0% { transform: scale(0.03) rotate(0deg); }
+  16.67% { transform: scale(0.07) rotate(14deg); }
+  33.33% { transform: scale(0.14) rotate(-8deg); }
+  50% { transform: scale(0.26) rotate(20deg); }
+  66.67% { transform: scale(0.45) rotate(6deg); }
+  83.33% { transform: scale(0.75) rotate(24deg); }
+  100% { transform: scale(1) rotate(12deg); }
+}
+/* A folha, já na cor, sobe com a borda rasgada (foto de papel real) */
+.preparo-rasgo {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  display: block;
+}
+@keyframes preparo-sobe {
+  0% { transform: translateY(calc(0 * (-100% - 45vw))); }
+  11.11% { transform: translateY(calc(0 * (-100% - 45vw))); }
+  22.22% { transform: translateY(calc(0.01 * (-100% - 45vw))); }
+  33.33% { transform: translateY(calc(0.04 * (-100% - 45vw))); }
+  44.44% { transform: translateY(calc(0.09 * (-100% - 45vw))); }
+  55.56% { transform: translateY(calc(0.17 * (-100% - 45vw))); }
+  66.67% { transform: translateY(calc(0.3 * (-100% - 45vw))); }
+  77.78% { transform: translateY(calc(0.47 * (-100% - 45vw))); }
+  88.89% { transform: translateY(calc(0.7 * (-100% - 45vw))); }
+  100% { transform: translateY(calc(1 * (-100% - 45vw))); }
+}
