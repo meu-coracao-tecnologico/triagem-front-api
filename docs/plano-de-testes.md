@@ -32,11 +32,19 @@ Conferir no endereço publicado (https://triagem-front-api.vercel.app), percorre
 
 **Na API**
 
-- [ ] **Sem banco e sem arquivos:** o código do `triagem-api` não tem conexão com banco nem escrita em arquivo.
-- [ ] **Sem log das respostas:** nenhum `console.log` com o corpo da requisição; nos logs da Vercel (Runtime Logs) não aparece nenhuma resposta depois de um envio de teste.
-- [ ] **Sem cache:** a resposta de `/api/triagem` traz `Cache-Control: no-store`.
-- [ ] **CORS fechado:** em produção, `Access-Control-Allow-Origin` responde só o endereço do front.
-- [ ] **Avisos em toda resposta:** inclusive nos erros (400, 405, 413 e 415), com `modoTeste: true` e `avisos`.
+- [x] **Sem banco e sem arquivos:** o código do `triagem-api` não tem conexão com banco nem escrita em arquivo.
+- [x] **Sem log das respostas:** nenhum `console.log` com o corpo da requisição; nos logs da Vercel (Runtime Logs) não aparece nenhuma resposta depois de um envio de teste.
+- [x] **Sem cache:** a resposta de `/api/triagem` traz `Cache-Control: no-store`.
+- [x] **CORS fechado:** em produção, `Access-Control-Allow-Origin` responde só o endereço do front.
+- [x] **Avisos em toda resposta:** inclusive nos erros (400, 405, 413 e 415), com `modoTeste: true` e `avisos`.
+
+**Execução de 09/12/2026 (API de produção, https://triagem-api.vercel.app):** os itens da API acima foram conferidos com respostas fictícias.
+
+- Casos CT01 a CT18 enviados a `POST /api/triagem`, com o CT18 nas três variantes (falta de ar, suor frio e desmaio sem dor no peito): 20 de 20 com o nível esperado, `modoTeste: true` e os três avisos. CT13, CT14 e CT15 trouxeram os campos certos em `pendentes`, e o CT16 trouxe hipertensão e diabetes em `fatoresDeRisco`.
+- Corpo com `nome` e `cpf` preenchidos com um texto marcador: o marcador não voltou na resposta.
+- Erros 400, 405, 413 e 415: todos com `modoTeste: true` e o aviso de teste.
+- Cabeçalhos: `Cache-Control: no-store` e `Access-Control-Allow-Origin: https://triagem-front-api.vercel.app`, mesmo com o pedido vindo de outra origem.
+- Runtime Logs da Vercel (produção): só aparecem as linhas da própria plataforma ao iniciar a função. A busca pelo texto marcador não encontrou nada.
 
 O item "Sem log das respostas" também tem teste automático: `test/privacidade.test.ts` do `triagem-api` confirma que nenhuma requisição, nem as com erro, chega ao console ou à rede.
 
