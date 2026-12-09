@@ -292,3 +292,28 @@
 .encerrado .apoio .mono {
   color: var(--cor-tinta);
 }
+
+/* Perguntas que dependem do "Sim": traço ultramar de 2px à esquerda (guia, seção 7) */
+.condicional {
+  margin-top: var(--esp-2);
+  padding-left: var(--esp-2);
+  border-left: 2px solid var(--cor-marca);
+}
+.condicional .pergunta:first-child {
+  margin-top: 0;
+}
+.pergunta-apoio {
+  margin: 0 0 var(--esp-1);
+  font-size: 15px;
+  color: var(--cor-tinta-2);
+}
+.campo-texto {
+  width: 100%;
+  min-height: var(--botao);
+  padding: 0 var(--esp-2);
+  border: var(--borda) solid var(--cor-tinta);
+  border-radius: var(--raio);
+  background: var(--cor-papel);
+  color: inherit;
+  font: 400 17px var(--fonte-texto);
+}

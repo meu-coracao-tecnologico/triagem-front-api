@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Botao } from '../componentes/Botao';
+import { CampoTexto } from '../componentes/CampoTexto';
 import { focarPrimeiroErro } from '../componentes/foco';
 import { Moldura } from '../componentes/Moldura';
 import { PerguntaOpcoes } from '../componentes/PerguntaOpcoes';
 import { NUMERO } from '../etapas';
-import { PERGUNTA_DESMAIO, PERGUNTA_DOR, PERGUNTAS_GERAIS, SIM_NAO, SIM_NAO_NAOSEI } from '../textos';
+import { PERGUNTA_DESMAIO, PERGUNTA_DOR, PERGUNTA_IRRADIACAO, PERGUNTA_LOCAL, PERGUNTAS_DOR, PERGUNTAS_GERAIS, SIM_NAO, SIM_NAO_NAOSEI } from '../textos';
 import type { Respostas } from '../tipos';
-import { errosSintomas } from '../validacao';
+import { errosSintomas, mudancaDor } from '../validacao';
 
 interface Props {
   respostas: Respostas;
@@ -44,7 +45,27 @@ export function Sintomas({ respostas, responder, aoVoltar, aoContinuar, aoCancel
         </>
       }
     >
-      <PerguntaOpcoes nome="dorNoPeito" pergunta={PERGUNTA_DOR} opcoes={SIM_NAO} valor={respostas.dorNoPeito} aoMudar={(dorNoPeito) => responder({ dorNoPeito })} erro={erros.dorNoPeito} />
+      <PerguntaOpcoes nome="dorNoPeito" pergunta={PERGUNTA_DOR} opcoes={SIM_NAO} valor={respostas.dorNoPeito} aoMudar={(v) => responder(mudancaDor('dorNoPeito', v))} erro={erros.dorNoPeito} />
+      {respostas.dorNoPeito === 'sim' && (
+        <div className="condicional">
+          {(Object.keys(PERGUNTAS_DOR) as (keyof typeof PERGUNTAS_DOR)[]).map((campo) => (
+            <PerguntaOpcoes
+              key={campo}
+              nome={campo}
+              pergunta={PERGUNTAS_DOR[campo].pergunta}
+              opcoes={PERGUNTAS_DOR[campo].opcoes}
+              valor={respostas[campo]}
+              aoMudar={(v) => responder({ [campo]: v })}
+              erro={erros[campo]}
+              empilhar={campo === 'tempoDor' || campo === 'intensidade'}
+            />
+          ))}
+          <PerguntaOpcoes nome="irradiacao" pergunta={PERGUNTA_IRRADIACAO} opcoes={SIM_NAO} valor={respostas.irradiacao} aoMudar={(v) => responder(mudancaDor('irradiacao', v))} erro={erros.irradiacao} />
+          {respostas.irradiacao === 'sim' && (
+            <CampoTexto id="localIrradiacao" rotulo={PERGUNTA_LOCAL} apoio="Opcional." valor={respostas.localIrradiacao} aoMudar={(localIrradiacao) => responder({ localIrradiacao })} />
+          )}
+        </div>
+      )}
       {(Object.keys(PERGUNTAS_GERAIS) as (keyof typeof PERGUNTAS_GERAIS)[]).map((campo) => (
         <PerguntaOpcoes
           key={campo}

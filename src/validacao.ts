@@ -18,11 +18,23 @@ export function errosPerfil(r: Respostas): Erros {
 /** Regra 3.5.1: a triagem é só para 18 anos ou mais. */
 export const menorDeIdade = (r: Respostas) => r.idade !== undefined && r.idade < 18;
 
-/** Etapa 3: as perguntas gerais são sempre obrigatórias. */
+/** Perguntas da dor (seção 3.3 e irradiação): só existem com dor no peito (regra 3.5.3). */
+export const CAMPOS_DOR = ['dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino', 'irradiacao'] as const;
+
+/** Etapa 3: perguntas gerais sempre; as da dor só com dor no peito. O local da irradiação é opcional. */
 export function errosSintomas(r: Respostas): Erros {
   const e: Erros = {};
-  for (const campo of ['dorNoPeito', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio'] as const) {
+  if (!r.dorNoPeito) e.dorNoPeito = MSG.responda;
+  if (r.dorNoPeito === 'sim') for (const campo of CAMPOS_DOR) if (!r[campo]) e[campo] = MSG.responda;
+  for (const campo of ['faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio'] as const) {
     if (!r[campo]) e[campo] = MSG.responda;
   }
   return e;
+}
+
+/** Resposta de dor no peito ou irradiação. "Não" apaga as respostas que dependiam do "Sim". */
+export function mudancaDor(campo: 'dorNoPeito' | 'irradiacao', valor: 'sim' | 'nao'): Partial<Respostas> {
+  if (valor === 'sim') return { [campo]: valor };
+  if (campo === 'irradiacao') return { irradiacao: valor, localIrradiacao: undefined };
+  return { dorNoPeito: valor, ...Object.fromEntries(CAMPOS_DOR.map((c) => [c, undefined])), localIrradiacao: undefined };
 }
