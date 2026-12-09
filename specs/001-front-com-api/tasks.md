@@ -9,7 +9,7 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 - [x] T001 Projeto Vite + React + TS, `src/config.ts`, `src/tipos.ts`, `src/api.ts` com teste, CI
 - [ ] T002 Registrar a versão com back-end no controle de mudanças (#1)
 - [ ] T003 [P] Guia de design (`docs/guia-de-design.md`) com tokens em `src/index.css` e `src/tokens.ts` (#2, PR #22)
-- [ ] T004 [P] Componentes `Pergunta`, `OpcoesSimNao`, `Botao`, `FaixaTeste`, `Avisos` em `src/componentes/` (#3)
+- [x] T004 [P] Componentes `Botao`, `PerguntaOpcoes`, `CampoNumero`, `MensagemErro` em `src/componentes/`, estilos em `src/estilos.css` (#3)
 - [ ] T005 Tipo `Etapa`, estado de `etapa` e `respostas` e `limparTudo()` em `src/App.tsx` (#4)
 
 ## Fase 2: Triagem até o cenário (História 1, P1)
