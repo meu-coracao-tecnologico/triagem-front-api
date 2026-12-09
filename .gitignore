@@ -26,6 +26,3 @@ dist-ssr
 .env*
 !.env.example
 .vercel
-
-# Arquivo local de ferramenta de IA (não versionar)
-CLAUDE.md
