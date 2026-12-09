@@ -1,0 +1,25 @@
+name: Smoke
+
+# Depois de cada deploy de produção na Vercel (commit na main) ou à mão, pela aba Actions.
+on:
+  status:
+  workflow_dispatch:
+
+jobs:
+  producao:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.context == 'Vercel' && github.event.state == 'success' &&
+       contains(github.event.branches.*.name, 'main'))
+    runs-on: ubuntu-latest
+    env:
+      URL: https://triagem-front-api.vercel.app
+    steps:
+      - name: A página e o JavaScript carregam
+        run: |
+          html=$(curl -fsS --retry 5 --retry-delay 10 --retry-all-errors "$URL/")
+          grep -q 'lang="pt-BR"' <<< "$html"
+          grep -q 'id="root"' <<< "$html"
+          js=$(grep -oE '/assets/[^"]+\.js' <<< "$html" | head -1)
+          test -n "$js"
+          curl -fsS "$URL$js" -o /dev/null
