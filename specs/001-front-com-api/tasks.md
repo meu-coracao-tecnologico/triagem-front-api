@@ -19,7 +19,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 - [x] T006 [P] [US1] Tela inicial em `src/telas/Inicio.tsx` (#5)
 - [x] T007 [P] [US1] Perfil com encerramento para menores de 18 em `src/telas/Perfil.tsx` e `Encerrado.tsx` (#6)
 - [x] T008 [US1] Sinais e sintomas: perguntas gerais em `src/telas/Sintomas.tsx` (#7)
-- [ ] T009 [US1] Perguntas condicionais da dor, irradiação e local em `src/telas/Sintomas.tsx` (#8)
+- [x] T009 [US1] Perguntas condicionais da dor, irradiação e local em `src/telas/Sintomas.tsx` (#8)
 - [ ] T010 [P] [US1] Fatores de risco em `src/telas/Fatores.tsx` (#9)
 - [ ] T011 [US1] Revisão com resumo, edição e escolha manual do cenário em `src/telas/Revisao.tsx`; botões de cenário inteiros na cor (guia, seções 7 e 8) (#10)
 - [ ] T012 [US1] Resultado dos cenários com orientação e avisos em `src/telas/Resultado.tsx`, ocupando a tela inteira na cor do cenário (guia, seções 7 e 8) (#12)
