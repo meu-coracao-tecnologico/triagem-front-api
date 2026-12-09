@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Botao } from './componentes/Botao';
 import { NUMERO, type Etapa } from './etapas';
 import { EmConstrucao } from './telas/EmConstrucao';
@@ -22,11 +23,33 @@ export default function App() {
   /** A capa se partindo por cima da etapa seguinte. */
   const [capaSaindo, setCapaSaindo] = useState(false);
 
-  /** Apaga as respostas e volta para a tela inicial. */
+  /** Apaga as respostas e o cenário e volta para a tela inicial. */
   function limparTudo() {
     setRespostas({});
+    setCenario(undefined);
+    setCapaSaindo(false);
     setEtapa('inicio');
   }
+
+  // Sair da página apaga tudo (regra 3.5.8). Se o navegador guardar a página no cache e ela
+  // voltar pelo Voltar/Avançar, o pageshow apaga de novo: nenhuma resposta antiga reaparece.
+  useEffect(() => {
+    function aoSair(e: PageTransitionEvent) {
+      if (e.type === 'pageshow' && !e.persisted) return;
+      flushSync(() => {
+        setRespostas({});
+        setCenario(undefined);
+        setCapaSaindo(false);
+        setEtapa('inicio');
+      });
+    }
+    window.addEventListener('pagehide', aoSair);
+    window.addEventListener('pageshow', aoSair);
+    return () => {
+      window.removeEventListener('pagehide', aoSair);
+      window.removeEventListener('pageshow', aoSair);
+    };
+  }, []);
 
   /** Revisão → resultado. Ao escolher o cenário, as respostas são descartadas (Fase 2, seção 1.3). */
   function verCenario(c: Cenario) {
