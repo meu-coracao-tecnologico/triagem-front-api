@@ -26,8 +26,8 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 
 ## Fase 3: Descarte (História 2, P1)
 
-- [ ] T013 [US2] Limpar ao cancelar, reiniciar, voltar ao início e em `pagehide`; Voltar do navegador sem respostas antigas (#14)
-- [ ] T014 [US2] Teste: nenhuma chave em `localStorage`/`sessionStorage` depois do fluxo (#14)
+- [x] T013 [US2] Limpar ao cancelar, reiniciar, voltar ao início e em `pagehide`; Voltar do navegador sem respostas antigas (#14)
+- [x] T014 [US2] Teste: nada de storage, cookie, URL, console ou rede fora de `src/api.ts` no código (`src/privacidade.test.ts`), e fluxo conferido no navegador (#14)
 
 ## Fase 4: Modo teste da equipe (História 3, P2)
 
