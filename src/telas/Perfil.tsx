@@ -8,11 +8,11 @@ import { NUMERO } from '../etapas';
 import type { Respostas } from '../tipos';
 import { errosPerfil } from '../validacao';
 
-/** Lista provisória: a Fase 2 diz só "opções disponíveis no formulário"; a equipe fecha na issue #6. */
+/** A Fase 2 diz só "opções disponíveis no formulário"; lista decidida pela equipe em 09/12/2026 (issue #6). */
 const SEXO = [
-  { valor: 'feminino', rotulo: 'Feminino' },
   { valor: 'masculino', rotulo: 'Masculino' },
-  { valor: 'prefiro-nao-informar', rotulo: 'Prefiro não informar' },
+  { valor: 'feminino', rotulo: 'Feminino' },
+  { valor: 'prefiro-nao-dizer', rotulo: 'Prefiro não dizer' },
 ] as const;
 
 interface Props {

@@ -32,7 +32,7 @@ As duas primeiras linhas não aparecem na seção 3.6 do documento da Fase 2: s�
 - Só adultos: menores de 18 anos têm a triagem encerrada, sem nível.
 - A triagem não mede sinais vitais (pressão, frequência cardíaca, saturação) e depende do que a pessoa relata.
 - Sem histórico: nada é guardado, então não há como comparar duas triagens da mesma pessoa.
-- As opções de sexo no perfil são provisórias, até a equipe decidir (issue #6 do `triagem-front-api`). O sexo não muda o nível.
+- O sexo tem três opções (Masculino, Feminino e Prefiro não dizer), decididas pela equipe em 09/12/2026. O sexo não muda o nível.
 - A versão com back-end precisa de internet para o modo teste. A versão original funciona sem rede depois de carregada.
 
 ## 3. Resumo dos testes

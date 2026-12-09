@@ -224,5 +224,5 @@ Onde estão neste repositório:
 
 ## 12. Pendências
 
-- **Lista de opções de sexo**: a da tela "Sobre você" é exemplo; a lista real é decidida na issue #6.
+- **Lista de opções de sexo**: Masculino, Feminino e Prefiro não dizer, decididas pela equipe em 09/12/2026 (issue #6).
 - **Fonte do nome**: Big Shoulders Display até alguém comprar a GC Grind Condensed, se quiserem.
