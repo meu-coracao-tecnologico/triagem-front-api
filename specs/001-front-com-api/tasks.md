@@ -7,7 +7,7 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 ## Fase 1: Base
 
 - [x] T001 Projeto Vite + React + TS, `src/config.ts`, `src/tipos.ts`, `src/api.ts` com teste, CI
-- [ ] T002 Registrar a versão com back-end no controle de mudanças (#1)
+- [ ] T002 Registrar a versão com back-end no controle de mudanças (#1): registro em `docs/controle-de-mudancas.md`; falta anotar a ciência do docente
 - [ ] T003 [P] Guia de design (`docs/guia-de-design.md`) com tokens em `src/index.css` e `src/tokens.ts` (#2, PR #22)
 - [x] T004 [P] Componentes `Botao`, `PerguntaOpcoes`, `CampoNumero`, `MensagemErro` em `src/componentes/`, estilos em `src/estilos.css` (#3)
 - [x] T005 Tipo `Etapa` (`src/etapas.ts`), estado de `etapa` e `respostas`, `limparTudo()` e `Moldura` das telas em `src/App.tsx` (#4)
@@ -36,11 +36,11 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 
 ## Fase 5: Publicação e qualidade
 
-- [ ] T017 Publicar na Vercel com `VITE_MODO_TESTE=false` e preview com `true` (#15)
+- [x] T017 Publicar na Vercel com `VITE_MODO_TESTE=false`; testes da equipe com `true` rodam localmente, porque o CORS da API bloqueia o preview (#15)
 - [x] T018 [P] Checklist LGPD e plano de testes em `docs/plano-de-testes.md` (#16)
 - [ ] T019 [P] Testes em pelo menos 3 modelos de celular (#17)
 - [ ] T020 [P] Teste de usabilidade mobile (#18)
-- [ ] T021 Documentação de limitações e riscos (#19)
+- [ ] T021 Documentação de limitações e riscos (#19): `docs/limitacoes-e-riscos.md`; falta o resultado dos testes em celulares e de usabilidade
 - [ ] T022 Relatório final e termo de encerramento (#20)
 - [ ] T023 Ensaio geral e apresentação (#21)
 
