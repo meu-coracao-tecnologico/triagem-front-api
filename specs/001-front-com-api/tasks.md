@@ -16,7 +16,7 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 
 Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion a 12 quadros por segundo, nada se mexe com movimento reduzido, e a tela "Triagem encerrada" tem o texto centralizado.
 
-- [ ] T006 [P] [US1] Tela inicial em `src/telas/Inicio.tsx` (#5)
+- [x] T006 [P] [US1] Tela inicial em `src/telas/Inicio.tsx` (#5)
 - [ ] T007 [P] [US1] Perfil com encerramento para menores de 18 em `src/telas/Perfil.tsx` e `Encerrado.tsx` (#6)
 - [ ] T008 [US1] Sinais e sintomas: perguntas gerais em `src/telas/Sintomas.tsx` (#7)
 - [ ] T009 [US1] Perguntas condicionais da dor, irradiação e local em `src/telas/Sintomas.tsx` (#8)

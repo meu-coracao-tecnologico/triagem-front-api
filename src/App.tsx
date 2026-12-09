@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { NUMERO, type Etapa } from './etapas';
 import { EmConstrucao } from './telas/EmConstrucao';
+import { CapaSaindo, Inicio } from './telas/Inicio';
+import { movimentoReduzido } from './tokens';
 import type { Respostas } from './tipos';
 
 /**
@@ -11,6 +13,8 @@ export default function App() {
   const [etapa, setEtapa] = useState<Etapa>('inicio');
   // As telas leem `respostas` a partir da #6 (perfil).
   const [, setRespostas] = useState<Respostas>({});
+  /** A capa se partindo por cima da etapa seguinte. */
+  const [capaSaindo, setCapaSaindo] = useState(false);
 
   /** Apaga as respostas e volta para a tela inicial. */
   function limparTudo() {
@@ -20,7 +24,14 @@ export default function App() {
 
   // Telas ainda em construção: cada uma sai quando a issue dela for resolvida.
   const telas: Record<Etapa, React.ReactNode> = {
-    inicio: <EmConstrucao numero={NUMERO.inicio} titulo="Meu coração é tecnológico" issue={5} aoVoltar={limparTudo} aoContinuar={() => setEtapa('perfil')} />,
+    inicio: (
+      <Inicio
+        aoIniciar={() => {
+          setEtapa('perfil');
+          setCapaSaindo(!movimentoReduzido());
+        }}
+      />
+    ),
     perfil: <EmConstrucao numero={NUMERO.perfil} titulo="Sobre você" issue={6} aoVoltar={limparTudo} aoContinuar={() => setEtapa('sintomas')} />,
     sintomas: <EmConstrucao numero={NUMERO.sintomas} titulo="Como você está agora" issue={7} aoVoltar={() => setEtapa('perfil')} aoContinuar={() => setEtapa('fatores')} />,
     fatores: <EmConstrucao numero={NUMERO.fatores} titulo="Fatores de risco" issue={9} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} />,
@@ -35,6 +46,7 @@ export default function App() {
         Versão de teste. Não use para diagnóstico.
       </div>
       {telas[etapa]}
+      {capaSaindo && <CapaSaindo aoTerminar={() => setCapaSaindo(false)} />}
     </>
   );
 }
