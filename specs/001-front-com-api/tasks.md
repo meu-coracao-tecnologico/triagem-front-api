@@ -7,7 +7,7 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 ## Fase 1: Base
 
 - [x] T001 Projeto Vite + React + TS, `src/config.ts`, `src/tipos.ts`, `src/api.ts` com teste, CI
-- [ ] T002 Registrar a versão com back-end no controle de mudanças (#1)
+- [ ] T002 Registrar a versão com back-end no controle de mudanças (#1): registro em `docs/controle-de-mudancas.md`; falta anotar a ciência do docente
 - [ ] T003 [P] Guia de design (`docs/guia-de-design.md`) com tokens em `src/index.css` e `src/tokens.ts` (#2, PR #22)
 - [x] T004 [P] Componentes `Botao`, `PerguntaOpcoes`, `CampoNumero`, `MensagemErro` em `src/componentes/`, estilos em `src/estilos.css` (#3)
 - [x] T005 Tipo `Etapa` (`src/etapas.ts`), estado de `etapa` e `respostas`, `limparTudo()` e `Moldura` das telas em `src/App.tsx` (#4)
