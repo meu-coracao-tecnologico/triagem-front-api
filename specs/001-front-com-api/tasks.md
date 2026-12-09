@@ -8,19 +8,21 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 
 - [x] T001 Projeto Vite + React + TS, `src/config.ts`, `src/tipos.ts`, `src/api.ts` com teste, CI
 - [ ] T002 Registrar a versão com back-end no controle de mudanças (#1)
-- [ ] T003 [P] Aplicar paleta, tipografia e tokens do guia de design e branding (`docs/`) em `src/index.css` (#2)
+- [ ] T003 [P] Guia de design (`docs/guia-de-design.md`) com tokens em `src/index.css` e `src/tokens.ts` (#2, PR #22)
 - [ ] T004 [P] Componentes `Pergunta`, `OpcoesSimNao`, `Botao`, `FaixaTeste`, `Avisos` em `src/componentes/` (#3)
 - [ ] T005 Tipo `Etapa`, estado de `etapa` e `respostas` e `limparTudo()` em `src/App.tsx` (#4)
 
 ## Fase 2: Triagem até o cenário (História 1, P1)
+
+Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion a 12 quadros por segundo, nada se mexe com movimento reduzido, e a tela "Triagem encerrada" tem o texto centralizado.
 
 - [ ] T006 [P] [US1] Tela inicial em `src/telas/Inicio.tsx` (#5)
 - [ ] T007 [P] [US1] Perfil com encerramento para menores de 18 em `src/telas/Perfil.tsx` e `Encerrado.tsx` (#6)
 - [ ] T008 [US1] Sinais e sintomas: perguntas gerais em `src/telas/Sintomas.tsx` (#7)
 - [ ] T009 [US1] Perguntas condicionais da dor, irradiação e local em `src/telas/Sintomas.tsx` (#8)
 - [ ] T010 [P] [US1] Fatores de risco em `src/telas/Fatores.tsx` (#9)
-- [ ] T011 [US1] Revisão com resumo, edição e escolha manual do cenário em `src/telas/Revisao.tsx` (#10)
-- [ ] T012 [US1] Resultado dos cenários com orientação e avisos em `src/telas/Resultado.tsx` (#12)
+- [ ] T011 [US1] Revisão com resumo, edição e escolha manual do cenário em `src/telas/Revisao.tsx`; botões de cenário inteiros na cor (guia, seções 7 e 8) (#10)
+- [ ] T012 [US1] Resultado dos cenários com orientação e avisos em `src/telas/Resultado.tsx`, ocupando a tela inteira na cor do cenário (guia, seções 7 e 8) (#12)
 
 ## Fase 3: Descarte (História 2, P1)
 
