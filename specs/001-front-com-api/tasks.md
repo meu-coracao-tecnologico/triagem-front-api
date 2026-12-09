@@ -10,7 +10,7 @@ Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paral
 - [ ] T002 Registrar a versão com back-end no controle de mudanças (#1)
 - [ ] T003 [P] Guia de design (`docs/guia-de-design.md`) com tokens em `src/index.css` e `src/tokens.ts` (#2, PR #22)
 - [x] T004 [P] Componentes `Botao`, `PerguntaOpcoes`, `CampoNumero`, `MensagemErro` em `src/componentes/`, estilos em `src/estilos.css` (#3)
-- [ ] T005 Tipo `Etapa`, estado de `etapa` e `respostas` e `limparTudo()` em `src/App.tsx` (#4)
+- [x] T005 Tipo `Etapa` (`src/etapas.ts`), estado de `etapa` e `respostas`, `limparTudo()` e `Moldura` das telas em `src/App.tsx` (#4)
 
 ## Fase 2: Triagem até o cenário (História 1, P1)
 

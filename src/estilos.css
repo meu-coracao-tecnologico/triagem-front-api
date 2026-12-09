@@ -171,3 +171,83 @@
 .com-erro .campo-numero {
   border-width: 2px;
 }
+
+/* Faixa de teste em caixa-alta (o texto fica legível para o leitor de tela) */
+.faixa-teste {
+  text-transform: uppercase;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+/* Moldura das telas internas (guia, seção 6) */
+.moldura {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--largura-max);
+  min-height: calc(100dvh - 28px);
+}
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--esp-2) var(--esp-2) var(--esp-1);
+}
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  font: 900 16px/1 var(--fonte-nome);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.marca-simbolo {
+  width: 20px;
+  height: 20px;
+  background: var(--cor-marca);
+  mask: url('/simbolo-pequeno-tinta.svg') center / contain no-repeat;
+}
+.cabecalho .mono {
+  font-size: 12px;
+}
+.progresso {
+  display: flex;
+  gap: 4px;
+  padding: 0 var(--esp-2);
+}
+.progresso i {
+  flex: 1;
+  height: 4px;
+  background: var(--cor-linha);
+}
+.progresso i.feito {
+  background: var(--cor-tinta);
+}
+.progresso i.atual {
+  background: var(--cor-marca);
+}
+.corpo {
+  flex: 1;
+  padding: var(--esp-3) var(--esp-2) var(--esp-6);
+}
+.corpo h1 {
+  margin: 0;
+  outline: none;
+}
+.apoio {
+  margin: var(--esp-1) 0 0;
+  color: var(--cor-tinta-2);
+}
+.rodape {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: var(--esp-1);
+  padding: var(--esp-2);
+  border-top: var(--borda) solid var(--cor-linha);
+  background: var(--cor-papel);
+}
+.rodape .botao-principal,
+.rodape .botao-escuro {
+  flex: 1;
+}
