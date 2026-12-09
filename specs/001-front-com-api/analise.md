@@ -9,7 +9,7 @@
 | F1 | Subespecificação | MÉDIA | spec, Clarificações | Opções de sexo não estão na Fase 2 ("opções disponíveis no formulário") | Fechar a lista na issue #6; não afeta a classificação |
 | F2 | Estrutura | BAIXA | plan | `src/telas/`, `src/componentes/` e `src/textos.ts` ainda não existem | Criados nas tarefas T004 a T012 |
 | F3 | Dependência externa | MÉDIA | T017 | Publicação depende da API publicada | Ordem registrada em tasks |
-| F4 | Herdado da matriz | ALTA | modo teste | Ver A1 do `triagem-api`: sintoma isolado sem dor dá verde | Nada a fazer no front; só mostra o que a API devolve |
+| F4 | Herdado da matriz | RESOLVIDO | modo teste | A1 do `triagem-api` virou amarelo | Nada a fazer no front |
 
 ## Cobertura de requisitos
 

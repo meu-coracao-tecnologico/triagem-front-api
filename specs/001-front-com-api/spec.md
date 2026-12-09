@@ -37,7 +37,7 @@ Como responsável pela LGPD, quero que nenhuma resposta sobreviva ao fim da tria
 
 Como integrante da equipe, com `VITE_MODO_TESTE=true`, envio respostas fictícias da revisão para a `triagem-api` e vejo o nível devolvido com todos os avisos.
 
-**Teste independente**: com a API local na porta 3000, enviar os casos CT01 a CT17 do `triagem-api` e comparar o nível mostrado.
+**Teste independente**: com a API local na porta 3000, enviar os casos CT01 a CT18 do `triagem-api` e comparar o nível mostrado.
 
 **Cenários de aceitação**:
 1. **Dado** `VITE_MODO_TESTE=false`, **então** o botão de envio não existe.
