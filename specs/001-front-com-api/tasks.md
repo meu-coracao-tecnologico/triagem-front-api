@@ -1,0 +1,50 @@
+# Tarefas: Front da versão com back-end
+
+**Entrada**: [spec.md](spec.md), [plan.md](plan.md) | **Data**: 2026-12-09
+
+Formato: `[ID] [P?] [História] Descrição (issue)`. `[P]` pode correr em paralelo. Marque `[x]` só depois de verificar.
+
+## Fase 1: Base
+
+- [x] T001 Projeto Vite + React + TS, `src/config.ts`, `src/tipos.ts`, `src/api.ts` com teste, CI
+- [ ] T002 Registrar a versão com back-end no controle de mudanças (#1)
+- [ ] T003 [P] Aplicar paleta, tipografia e tokens do guia de design e branding (`docs/`) em `src/index.css` (#2)
+- [ ] T004 [P] Componentes `Pergunta`, `OpcoesSimNao`, `Botao`, `FaixaTeste`, `Avisos` em `src/componentes/` (#3)
+- [ ] T005 Tipo `Etapa`, estado de `etapa` e `respostas` e `limparTudo()` em `src/App.tsx` (#4)
+
+## Fase 2: Triagem até o cenário (História 1, P1)
+
+- [ ] T006 [P] [US1] Tela inicial em `src/telas/Inicio.tsx` (#5)
+- [ ] T007 [P] [US1] Perfil com encerramento para menores de 18 em `src/telas/Perfil.tsx` e `Encerrado.tsx` (#6)
+- [ ] T008 [US1] Sinais e sintomas: perguntas gerais em `src/telas/Sintomas.tsx` (#7)
+- [ ] T009 [US1] Perguntas condicionais da dor, irradiação e local em `src/telas/Sintomas.tsx` (#8)
+- [ ] T010 [P] [US1] Fatores de risco em `src/telas/Fatores.tsx` (#9)
+- [ ] T011 [US1] Revisão com resumo, edição e escolha manual do cenário em `src/telas/Revisao.tsx` (#10)
+- [ ] T012 [US1] Resultado dos cenários com orientação e avisos em `src/telas/Resultado.tsx` (#12)
+
+## Fase 3: Descarte (História 2, P1)
+
+- [ ] T013 [US2] Limpar ao cancelar, reiniciar, voltar ao início e em `pagehide`; Voltar do navegador sem respostas antigas (#14)
+- [ ] T014 [US2] Teste: nenhuma chave em `localStorage`/`sessionStorage` depois do fluxo (#14)
+
+## Fase 4: Modo teste da equipe (História 3, P2)
+
+- [ ] T015 [US3] Botão "Enviar para a API (teste da equipe)" só com `MODO_TESTE`, estado "Enviando..." e mensagem de erro (#11)
+- [ ] T016 [US3] Resultado do modo teste com nível, orientação, critérios e todos os `avisos` (#13)
+
+## Fase 5: Publicação e qualidade
+
+- [ ] T017 Publicar na Vercel com `VITE_MODO_TESTE=false` e preview com `true` (#15)
+- [ ] T018 [P] Checklist LGPD e plano de testes (#16)
+- [ ] T019 [P] Testes em pelo menos 3 modelos de celular (#17)
+- [ ] T020 [P] Teste de usabilidade mobile (#18)
+- [ ] T021 Documentação de limitações e riscos (#19)
+- [ ] T022 Relatório final e termo de encerramento (#20)
+- [ ] T023 Ensaio geral e apresentação (#21)
+
+## Dependências
+
+- T003 a T005 antes da Fase 2. T005 antes de T013.
+- T011 antes de T012 e T015. T015 antes de T016.
+- T017 depende da issue #2 do `triagem-api` (API publicada).
+- T019 e T020 dependem de T017.
