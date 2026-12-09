@@ -38,7 +38,7 @@ Conferir no endereço publicado (https://triagem-front-api.vercel.app), percorre
 - [ ] **CORS fechado:** em produção, `Access-Control-Allow-Origin` responde só o endereço do front.
 - [ ] **Avisos em toda resposta:** inclusive nos erros (400, 405, 413 e 415), com `modoTeste: true` e `avisos`.
 
-Hoje a API não tem um teste automático que confirme a ausência de log, como pede o risco "Back-end guardar respostas por engano" do escopo. Até esse teste existir no `triagem-api`, o item "Sem log das respostas" é conferido à mão a cada entrega.
+O item "Sem log das respostas" também tem teste automático: `test/privacidade.test.ts` do `triagem-api` confirma que nenhuma requisição, nem as com erro, chega ao console ou à rede.
 
 ## 3. Casos de teste do fluxo (front)
 
