@@ -69,6 +69,12 @@ src/index.css     tokens de cor, fonte e espaçamento
 2. Em **Environment Variables**, defina `VITE_API_URL` com o endereço da API publicada e `VITE_MODO_TESTE` (`false` na demonstração).
 3. No projeto da API, coloque o endereço deste front em `CORS_ORIGEM`.
 
+Publicado em https://triagem-front-api.vercel.app, com `VITE_API_URL=https://triagem-api.vercel.app` e `VITE_MODO_TESTE=false` em Production e Preview. Conferido em 09/12/2026 num celular de 320px: a página abre sem rolagem lateral, não grava cookie nem storage e não chama nenhum outro endereço.
+
+Push na `main` publica a produção; as outras branches geram um preview. Mudou variável, refaça o deploy (o Vite embute o valor no build).
+
+**Testes da equipe com a API:** rode localmente com `VITE_MODO_TESTE=true` (veja Como rodar). Um preview com `true` não serve hoje: a API de produção só aceita o endereço de produção do front em `CORS_ORIGEM`, então ela bloqueia o endereço do preview.
+
 ## Como contribuir
 
 1. Pegue uma issue e se atribua.
