@@ -4,6 +4,7 @@ import { EmConstrucao } from './telas/EmConstrucao';
 import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
 import { Perfil } from './telas/Perfil';
+import { Sintomas } from './telas/Sintomas';
 import { movimentoReduzido } from './tokens';
 import type { Respostas } from './tipos';
 import { menorDeIdade } from './validacao';
@@ -51,7 +52,15 @@ export default function App() {
         }}
       />
     ),
-    sintomas: <EmConstrucao numero={NUMERO.sintomas} titulo="Como você está agora" issue={7} aoVoltar={() => setEtapa('perfil')} aoContinuar={() => setEtapa('fatores')} />,
+    sintomas: (
+      <Sintomas
+        respostas={respostas}
+        responder={responder}
+        aoVoltar={() => setEtapa('perfil')}
+        aoContinuar={() => setEtapa('fatores')}
+        aoCancelar={limparTudo}
+      />
+    ),
     fatores: <EmConstrucao numero={NUMERO.fatores} titulo="Fatores de risco" issue={9} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} />,
     revisao: <EmConstrucao numero={NUMERO.revisao} titulo="Confira" issue={10} aoVoltar={() => setEtapa('fatores')} />,
     resultado: <EmConstrucao numero={NUMERO.resultado} titulo="Resultado" issue={12} aoVoltar={limparTudo} />,
