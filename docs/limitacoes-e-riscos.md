@@ -42,7 +42,7 @@ Situação em 09/12/2026. Os critérios de cada tipo estão no [plano de testes]
 | Tipo | Onde | Resultado |
 |---|---|---|
 | Matriz v1, casos CT01 a CT18 | `triagem-motor` (`node --test`) | 26 de 26 testes passam |
-| Matriz v1 e API | `triagem-api` (Vitest) | 41 de 41 testes passam, incluindo os códigos de erro (400, 405, 413 e 415), CORS e os avisos em toda resposta |
+| Matriz v1 e API | `triagem-api` (Vitest) | 53 de 53 testes passam, incluindo os códigos de erro (400, 405, 413 e 415), CORS, os avisos em toda resposta e a ausência de log |
 | Telas, validação, limpeza das respostas e privacidade do código | `triagem-front-api` (Vitest) | 47 de 47 testes passam |
 | Publicação | https://triagem-front-api.vercel.app | Abre num celular de 320px sem rolagem lateral, sem cookie, sem storage e sem chamar outro endereço; modo teste desligado |
 | Celulares reais (pelo menos 3 modelos) | Issue #17 | Pendente |
@@ -57,7 +57,7 @@ Atualizar esta tabela depois dos testes em celulares e de usabilidade (14 e 15/1
 |---|---|---|
 | Participante tomar o resultado como diagnóstico | Aviso fixo em todas as telas e em toda resposta da API; cenários escolhidos manualmente; Matriz v1 restrita a testes da equipe | Pedro |
 | Pessoa com sinais de urgência esperar o fim da triagem | Aviso "Em urgência, não espere: ligue 192" desde a capa e em todo resultado | Pedro |
-| Back-end guardar respostas por engano (logs, cache ou banco) | API sem banco, sem log do conteúdo das requisições e com `Cache-Control: no-store`. Falta o teste automático que confirma a ausência de log; até lá, conferência manual (plano de testes, seção 2) | Pedro |
+| Back-end guardar respostas por engano (logs, cache ou banco) | API sem banco, sem log do conteúdo das requisições e com `Cache-Control: no-store`. O teste `test/privacidade.test.ts` do `triagem-api` confirma que nenhuma requisição, nem as com erro, chega ao console ou à rede | Pedro |
 | Resposta antiga aparecer para a próxima pessoa no mesmo celular | Respostas apagadas ao cancelar, reiniciar, voltar ao início, sair da página e usar o Voltar do navegador, com teste automático | Pedro |
 | Coleta de dado pessoal | Nenhuma pergunta pede nome, CPF ou contato; nada vai para a URL, cookies ou storage, com teste automático no código | Pedro |
 | Falta de validação clínica | Matriz v1 tratada como proposta acadêmica, usada só em testes e sempre com aviso de não diagnóstico | Vitória e Bruna |
