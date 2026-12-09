@@ -37,7 +37,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 ## Fase 5: Publicação e qualidade
 
 - [ ] T017 Publicar na Vercel com `VITE_MODO_TESTE=false` e preview com `true` (#15)
-- [ ] T018 [P] Checklist LGPD e plano de testes (#16)
+- [x] T018 [P] Checklist LGPD e plano de testes em `docs/plano-de-testes.md` (#16)
 - [ ] T019 [P] Testes em pelo menos 3 modelos de celular (#17)
 - [ ] T020 [P] Teste de usabilidade mobile (#18)
 - [ ] T021 Documentação de limitações e riscos (#19)
