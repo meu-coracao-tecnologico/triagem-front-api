@@ -5,7 +5,7 @@ describe('perfil', () => {
   test('idade e sexo são obrigatórios', () => {
     expect(errosPerfil({})).toEqual({ idade: MSG.idade, sexo: MSG.responda });
     expect(errosPerfil({ idade: 40 })).toEqual({ sexo: MSG.responda });
-    expect(errosPerfil({ idade: 40, sexo: 'mulher' })).toEqual({});
+    expect(errosPerfil({ idade: 40, sexo: 'feminino' })).toEqual({});
   });
 
   test('17 encerra, 18 segue (regra 3.5.1)', () => {

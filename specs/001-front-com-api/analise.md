@@ -6,7 +6,7 @@
 
 | ID | Categoria | Gravidade | Onde | Resumo | Ação |
 |---|---|---|---|---|---|
-| F1 | Subespecificação | MÉDIA | spec, Clarificações | Opções de sexo não estão na Fase 2 ("opções disponíveis no formulário") | Resolvido em 09/12/2026: Homem, Mulher e Prefiro não informar (issue #6); não afeta a classificação |
+| F1 | Subespecificação | MÉDIA | spec, Clarificações | Opções de sexo não estão na Fase 2 ("opções disponíveis no formulário") | Resolvido em 09/12/2026: Masculino, Feminino e Prefiro não dizer (issue #6); não afeta a classificação |
 | F2 | Estrutura | BAIXA | plan | `src/telas/`, `src/componentes/` e `src/textos.ts` ainda não existem | Criados nas tarefas T004 a T012 |
 | F3 | Dependência externa | MÉDIA | T017 | Publicação depende da API publicada | Ordem registrada em tasks |
 | F4 | Herdado da matriz | RESOLVIDO | modo teste | A1 do `triagem-api` virou amarelo | Nada a fazer no front |

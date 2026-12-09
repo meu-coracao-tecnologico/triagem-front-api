@@ -10,9 +10,9 @@ import { errosPerfil } from '../validacao';
 
 /** A Fase 2 diz só "opções disponíveis no formulário"; lista decidida pela equipe em 09/12/2026 (issue #6). */
 const SEXO = [
-  { valor: 'homem', rotulo: 'Homem' },
-  { valor: 'mulher', rotulo: 'Mulher' },
-  { valor: 'prefiro-nao-informar', rotulo: 'Prefiro não informar' },
+  { valor: 'masculino', rotulo: 'Masculino' },
+  { valor: 'feminino', rotulo: 'Feminino' },
+  { valor: 'prefiro-nao-dizer', rotulo: 'Prefiro não dizer' },
 ] as const;
 
 interface Props {
