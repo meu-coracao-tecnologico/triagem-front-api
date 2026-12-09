@@ -25,4 +25,10 @@ describe('Moldura', () => {
     expect(h).toContain('<p class="apoio">Uma pergunta por vez.</p>');
     expect(h).toContain('<footer class="rodape"><button>Continuar</button></footer>');
   });
+
+  test('cancelar só aparece quando a tela pede', () => {
+    expect(h).not.toContain('Cancelar');
+    const c = renderToStaticMarkup(<Moldura numero={2} titulo="T" rodape={null} aoCancelar={() => {}} />);
+    expect(c).toContain('<button type="button" class="cancelar">Cancelar e apagar as respostas</button>');
+  });
 });

@@ -1,9 +1,12 @@
 import { useState } from 'react';
 import { NUMERO, type Etapa } from './etapas';
 import { EmConstrucao } from './telas/EmConstrucao';
+import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
+import { Perfil } from './telas/Perfil';
 import { movimentoReduzido } from './tokens';
 import type { Respostas } from './tipos';
+import { menorDeIdade } from './validacao';
 
 /**
  * Etapa atual e respostas ficam só aqui, no estado do React (RNF02).
@@ -11,8 +14,7 @@ import type { Respostas } from './tipos';
  */
 export default function App() {
   const [etapa, setEtapa] = useState<Etapa>('inicio');
-  // As telas leem `respostas` a partir da #6 (perfil).
-  const [, setRespostas] = useState<Respostas>({});
+  const [respostas, setRespostas] = useState<Respostas>({});
   /** A capa se partindo por cima da etapa seguinte. */
   const [capaSaindo, setCapaSaindo] = useState(false);
 
@@ -20,6 +22,10 @@ export default function App() {
   function limparTudo() {
     setRespostas({});
     setEtapa('inicio');
+  }
+
+  function responder(mudanca: Partial<Respostas>) {
+    setRespostas((r) => ({ ...r, ...mudanca }));
   }
 
   // Telas ainda em construção: cada uma sai quando a issue dela for resolvida.
@@ -32,12 +38,24 @@ export default function App() {
         }}
       />
     ),
-    perfil: <EmConstrucao numero={NUMERO.perfil} titulo="Sobre você" issue={6} aoVoltar={limparTudo} aoContinuar={() => setEtapa('sintomas')} />,
+    perfil: (
+      <Perfil
+        respostas={respostas}
+        responder={responder}
+        aoVoltar={limparTudo}
+        aoCancelar={limparTudo}
+        aoContinuar={() => {
+          if (!menorDeIdade(respostas)) return setEtapa('sintomas');
+          setRespostas({});
+          setEtapa('encerrado');
+        }}
+      />
+    ),
     sintomas: <EmConstrucao numero={NUMERO.sintomas} titulo="Como você está agora" issue={7} aoVoltar={() => setEtapa('perfil')} aoContinuar={() => setEtapa('fatores')} />,
     fatores: <EmConstrucao numero={NUMERO.fatores} titulo="Fatores de risco" issue={9} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} />,
     revisao: <EmConstrucao numero={NUMERO.revisao} titulo="Confira" issue={10} aoVoltar={() => setEtapa('fatores')} />,
     resultado: <EmConstrucao numero={NUMERO.resultado} titulo="Resultado" issue={12} aoVoltar={limparTudo} />,
-    encerrado: <EmConstrucao numero={NUMERO.encerrado} titulo="Triagem encerrada" issue={6} aoVoltar={limparTudo} />,
+    encerrado: <Encerrado aoVoltarAoInicio={limparTudo} />,
   };
 
   return (
