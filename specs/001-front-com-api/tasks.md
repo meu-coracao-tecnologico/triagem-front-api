@@ -40,7 +40,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 - [ ] T018 [P] Checklist LGPD e plano de testes (#16)
 - [ ] T019 [P] Testes em pelo menos 3 modelos de celular (#17)
 - [ ] T020 [P] Teste de usabilidade mobile (#18)
-- [ ] T021 Documentação de limitações e riscos (#19)
+- [ ] T021 Documentação de limitações e riscos (#19): `docs/limitacoes-e-riscos.md`; falta o resultado dos testes em celulares e de usabilidade
 - [ ] T022 Relatório final e termo de encerramento (#20)
 - [ ] T023 Ensaio geral e apresentação (#21)
 
