@@ -1,11 +1,13 @@
 import { useState } from 'react';
+import { Botao } from './componentes/Botao';
 import { NUMERO, type Etapa } from './etapas';
 import { EmConstrucao } from './telas/EmConstrucao';
 import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
 import { Perfil } from './telas/Perfil';
+import { Resultado } from './telas/Resultado';
 import { Sintomas } from './telas/Sintomas';
-import { movimentoReduzido } from './tokens';
+import { cenarios, movimentoReduzido, type Cenario } from './tokens';
 import type { Respostas } from './tipos';
 import { menorDeIdade } from './validacao';
 
@@ -16,6 +18,7 @@ import { menorDeIdade } from './validacao';
 export default function App() {
   const [etapa, setEtapa] = useState<Etapa>('inicio');
   const [respostas, setRespostas] = useState<Respostas>({});
+  const [cenario, setCenario] = useState<Cenario>();
   /** A capa se partindo por cima da etapa seguinte. */
   const [capaSaindo, setCapaSaindo] = useState(false);
 
@@ -23,6 +26,13 @@ export default function App() {
   function limparTudo() {
     setRespostas({});
     setEtapa('inicio');
+  }
+
+  /** Revisão → resultado. Ao escolher o cenário, as respostas são descartadas (Fase 2, seção 1.3). */
+  function verCenario(c: Cenario) {
+    setRespostas({});
+    setCenario(c);
+    setEtapa('resultado');
   }
 
   function responder(mudanca: Partial<Respostas>) {
@@ -62,8 +72,26 @@ export default function App() {
       />
     ),
     fatores: <EmConstrucao numero={NUMERO.fatores} titulo="Fatores de risco" issue={9} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} />,
-    revisao: <EmConstrucao numero={NUMERO.revisao} titulo="Confira" issue={10} aoVoltar={() => setEtapa('fatores')} />,
-    resultado: <EmConstrucao numero={NUMERO.resultado} titulo="Resultado" issue={12} aoVoltar={limparTudo} />,
+    revisao: (
+      // Provisório até a #10: só os três cenários, para chegar ao resultado.
+      <EmConstrucao numero={NUMERO.revisao} titulo="Confira" issue={10} aoVoltar={() => setEtapa('fatores')}>
+        {(['verde', 'amarelo', 'vermelho'] as const).map((c) => (
+          <Botao key={c} variante="secundario" className="cenario-provisorio" onClick={() => verCenario(c)}>
+            {cenarios[c].titulo}
+          </Botao>
+        ))}
+      </EmConstrucao>
+    ),
+    resultado: cenario && (
+      <Resultado
+        cenario={cenario}
+        aoEncerrar={limparTudo}
+        aoNovaTriagem={() => {
+          limparTudo();
+          setEtapa('perfil');
+        }}
+      />
+    ),
     encerrado: <Encerrado aoVoltarAoInicio={limparTudo} />,
   };
 

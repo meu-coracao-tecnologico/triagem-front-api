@@ -4,6 +4,8 @@ interface Props {
   /** Etapa de 1 a 6, mostrada como 0N/06. */
   numero: number;
   titulo: string;
+  /** Rótulo em mono acima do título (resultado). */
+  rotulo?: string;
   apoio?: string;
   children?: ReactNode;
   rodape: ReactNode;
@@ -15,7 +17,7 @@ interface Props {
 const TOTAL = 6;
 
 /** Estrutura das telas internas (guia, seção 6): cabeçalho, progresso, corpo e rodapé. A faixa de teste fica no App. */
-export function Moldura({ numero, titulo, apoio, children, rodape, className, aoCancelar }: Props) {
+export function Moldura({ numero, titulo, rotulo, apoio, children, rodape, className, aoCancelar }: Props) {
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
   // Etapa nova: volta ao topo e leva o foco ao título, para o leitor de tela anunciar a tela.
@@ -41,6 +43,7 @@ export function Moldura({ numero, titulo, apoio, children, rodape, className, ao
         )}
       </div>
       <main className="corpo">
+        {rotulo && <p className="rotulo">{rotulo}</p>}
         <h1 tabIndex={-1} ref={tituloRef}>
           {titulo}
         </h1>
