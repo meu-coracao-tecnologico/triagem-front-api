@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { errosPerfil, menorDeIdade, MSG } from './validacao';
+import { errosPerfil, errosSintomas, menorDeIdade, MSG } from './validacao';
 
 describe('perfil', () => {
   test('idade e sexo são obrigatórios', () => {
@@ -13,5 +13,18 @@ describe('perfil', () => {
     expect(menorDeIdade({ idade: 0 })).toBe(true);
     expect(menorDeIdade({ idade: 18 })).toBe(false);
     expect(menorDeIdade({})).toBe(false);
+  });
+});
+
+describe('sinais e sintomas: perguntas gerais', () => {
+  const todas = { dorNoPeito: 'nao', faltaDeAr: 'nao', suorFrio: 'nao', tontura: 'sim', palpitacoes: 'nao', desmaio: 'naosabe' } as const;
+
+  test('as seis perguntas são obrigatórias', () => {
+    expect(Object.keys(errosSintomas({}))).toEqual(['dorNoPeito', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio']);
+    expect(errosSintomas(todas)).toEqual({});
+  });
+
+  test('"Não sei" conta como resposta no desmaio', () => {
+    expect(errosSintomas({ ...todas, desmaio: 'naosabe' })).toEqual({});
   });
 });

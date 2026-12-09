@@ -17,3 +17,12 @@ export function errosPerfil(r: Respostas): Erros {
 
 /** Regra 3.5.1: a triagem é só para 18 anos ou mais. */
 export const menorDeIdade = (r: Respostas) => r.idade !== undefined && r.idade < 18;
+
+/** Etapa 3: as perguntas gerais são sempre obrigatórias. */
+export function errosSintomas(r: Respostas): Erros {
+  const e: Erros = {};
+  for (const campo of ['dorNoPeito', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio'] as const) {
+    if (!r[campo]) e[campo] = MSG.responda;
+  }
+  return e;
+}
