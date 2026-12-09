@@ -74,3 +74,10 @@ src/index.css     tokens de cor, fonte e espaçamento
 1. Pegue uma issue e se atribua.
 2. Crie uma branch `issue-NUMERO` a partir da `main`.
 3. Abra um pull request com `Closes #NUMERO` na descrição. O GitHub Actions roda lint, testes e build.
+
+## Design
+
+- [Guia de design e branding](docs/guia-de-design.md): essência, cores, tipografia, logo, layout, componentes e motion.
+- `src/index.css`: tokens em variáveis CSS e estilos de base; `src/tokens.ts` é o espelho em TypeScript.
+- `src/assets/fontes/`: Big Shoulders Display, Instrument Serif e Atkinson Hyperlegible Next e Mono (licença OFL), servidas pelo próprio site.
+- `public/`: logo, favicon e ícone de app. `src/assets/texturas/`: texturas da capa.

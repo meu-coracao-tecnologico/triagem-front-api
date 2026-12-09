@@ -1,36 +1,105 @@
 /*
- * Tokens provisórios. A issue "Guia visual e tokens" define os valores finais.
- * Regras: sem sombras, sem gradientes, raio máximo de 4px, espaçamentos
- * múltiplos de 8px, fonte monoespaçada para números.
+ * Tokens de design: Meu Coração é Tecnológico
+ * Fonte: docs/guia-de-design.md. Espelho em TypeScript: src/tokens.ts.
+ * Mude um valor aqui (e no espelho), nunca direto nas telas.
  */
+
+@font-face {
+  font-family: 'Big Shoulders Display';
+  src: url('./assets/fontes/big-shoulders-display-latin-900-normal.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./assets/fontes/instrument-serif-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./assets/fontes/atkinson-hyperlegible-next-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('./assets/fontes/atkinson-hyperlegible-next-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  src: url('./assets/fontes/atkinson-hyperlegible-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  src: url('./assets/fontes/atkinson-hyperlegible-mono-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --cor-fundo: #ffffff;
-  --cor-superficie: #f4f4f2;
-  --cor-texto: #1a1a1a;
-  --cor-texto-secundario: #5c5c5c;
-  --cor-borda: #d0d0cc;
-  --cor-destaque: #a3121b;
+  /* Cores (seção 3 do guia) */
+  --cor-papel: #f4f2ed;
+  --cor-tinta: #111111;
+  --cor-tinta-2: #55524c;
+  --cor-linha: #bdb8ae;
+  --cor-marca: #2b35c8;      /* ultramar */
+  --cor-marca-claro: #e4e6fa;
+  /* Cores de cenário: só na revisão e no resultado */
+  --cor-verde: #1c6b3c;
+  --cor-amarelo: #f0c419;
+  --cor-vermelho: #b3261e;
 
-  --cor-verde: #1e6b3a;
-  --cor-amarelo: #8a6a00;
-  --cor-vermelho: #a3121b;
+  /* Fontes (seção 4) */
+  --fonte-nome: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --fonte-frase: 'Instrument Serif', Georgia, serif;
+  --fonte-texto: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-mono: 'Atkinson Hyperlegible Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --fonte-texto: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --fonte-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-
+  /* Espaço e forma (seções 2 e 6) */
   --esp-1: 8px;
   --esp-2: 16px;
   --esp-3: 24px;
   --esp-6: 48px;
   --esp-12: 96px;
-
   --raio: 4px;
-  --transicao: 120ms ease-out;
+  --borda: 1px;
+  --alvo: 48px;
+  --botao: 56px;
+  --largura-max: 560px;
 
-  font-family: var(--fonte-texto);
-  color: var(--cor-texto);
-  background: var(--cor-fundo);
-  line-height: 1.5;
+  /* Motion (seção 8): stop motion a 12 quadros por segundo */
+  --transicao: 120ms ease-out;
+  --quadro: 83ms;
+  --dur-encher: 1100ms;
+  --dur-expandir: 500ms;
+  --dur-rasgo: 750ms;
+  --dur-loop-capa: 2000ms;
+  --ease-puxar: cubic-bezier(0.55, 0, 1, 0.45); /* acelera, como papel puxado */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-encher: 0ms;
+    --dur-expandir: 0ms;
+    --dur-rasgo: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 *,
@@ -42,34 +111,56 @@
 body {
   margin: 0;
   min-width: 320px;
+  font-family: var(--fonte-texto);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--cor-tinta);
+  background: var(--cor-papel);
 }
 
 .faixa-teste {
-  padding: var(--esp-1) var(--esp-2);
-  background: var(--cor-texto);
-  color: var(--cor-fundo);
-  font-size: 14px;
+  display: flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--esp-2);
+  background: var(--cor-tinta);
+  color: var(--cor-papel);
+  font-family: var(--fonte-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .tela {
-  max-width: 560px;
+  max-width: var(--largura-max);
   padding: var(--esp-3) var(--esp-2);
 }
 
 h1 {
-  margin: 0 0 var(--esp-2);
-  font-size: 24px;
+  margin: 0 0 var(--esp-1);
+  font-family: var(--fonte-nome);
+  font-weight: 900;
+  font-size: 44px;
+  line-height: 0.92;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
 }
 
 .secundario {
-  color: var(--cor-texto-secundario);
+  color: var(--cor-tinta-2);
 }
 
 .mono {
   font-family: var(--fonte-mono);
 }
 
+a {
+  color: var(--cor-marca);
+  text-underline-offset: 3px;
+}
+
 :focus-visible {
-  outline: 2px solid var(--cor-destaque);
+  outline: 2px solid var(--cor-marca);
   outline-offset: 2px;
 }
