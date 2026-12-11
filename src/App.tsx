@@ -1,15 +1,14 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { Botao } from './componentes/Botao';
-import { NUMERO, type Etapa } from './etapas';
-import { EmConstrucao } from './telas/EmConstrucao';
+import type { Etapa } from './etapas';
 import { Fatores } from './telas/Fatores';
 import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
 import { Perfil } from './telas/Perfil';
 import { Resultado } from './telas/Resultado';
+import { Revisao } from './telas/Revisao';
 import { Sintomas } from './telas/Sintomas';
-import { cenarios, movimentoReduzido, type Cenario } from './tokens';
+import { movimentoReduzido, type Cenario } from './tokens';
 import type { Respostas } from './tipos';
 import { menorDeIdade } from './validacao';
 
@@ -63,7 +62,6 @@ export default function App() {
     setRespostas((r) => ({ ...r, ...mudanca }));
   }
 
-  // Telas ainda em construção: cada uma sai quando a issue dela for resolvida.
   const telas: Record<Etapa, React.ReactNode> = {
     inicio: (
       <Inicio
@@ -97,14 +95,8 @@ export default function App() {
     ),
     fatores: <Fatores respostas={respostas} responder={responder} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} aoCancelar={limparTudo} />,
     revisao: (
-      // Provisório até a #10: só os três cenários, para chegar ao resultado.
-      <EmConstrucao numero={NUMERO.revisao} titulo="Confira" issue={10} aoVoltar={() => setEtapa('fatores')}>
-        {(['verde', 'amarelo', 'vermelho'] as const).map((c) => (
-          <Botao key={c} variante="secundario" className="cenario-provisorio" onClick={() => verCenario(c)}>
-            {cenarios[c].titulo}
-          </Botao>
-        ))}
-      </EmConstrucao>
+      <Revisao respostas={respostas} aoEditar={setEtapa} aoVoltar={() => setEtapa('fatores')}
+        aoCancelar={limparTudo} aoCenario={verCenario} />
     ),
     resultado: cenario && (
       <Resultado
