@@ -21,7 +21,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 - [x] T008 [US1] Sinais e sintomas: perguntas gerais em `src/telas/Sintomas.tsx` (#7)
 - [x] T009 [US1] Perguntas condicionais da dor, irradiação e local em `src/telas/Sintomas.tsx` (#8)
 - [x] T010 [P] [US1] Fatores de risco em `src/telas/Fatores.tsx` (#9)
-- [ ] T011 [US1] Revisão com resumo, edição e escolha manual do cenário em `src/telas/Revisao.tsx`; botões de cenário inteiros na cor (guia, seções 7 e 8) (#10)
+- [x] T011 [US1] Revisão com resumo, edição e escolha manual do cenário em `src/telas/Revisao.tsx`; botões de cenário inteiros na cor (guia, seções 7 e 8) (#10)
 - [x] T012 [US1] Resultado dos cenários com orientação e avisos em `src/telas/Resultado.tsx`, ocupando a tela inteira na cor do cenário (guia, seções 7 e 8) (#12)
 
 ## Fase 3: Descarte (História 2, P1)
