@@ -4,9 +4,10 @@ import { Moldura } from '../componentes/Moldura';
 import type { Opcao } from '../componentes/PerguntaOpcoes';
 import { NUMERO, type Etapa } from '../etapas';
 import { PERGUNTA_DESMAIO, PERGUNTA_DOR, PERGUNTA_IRRADIACAO, PERGUNTA_LOCAL, PERGUNTAS_DOR, PERGUNTAS_GERAIS, SIM_NAO, SIM_NAO_NAOSEI } from '../textos';
-import type { Respostas } from '../tipos';
+import type { Respostas, ResultadoTriagem } from '../tipos';
 import { cenarios, type Cenario } from '../tokens';
 import './revisao.css';
+import { EnvioTeste } from './EnvioTeste';
 
 type EtapaEdicao = Extract<Etapa, 'perfil' | 'sintomas' | 'fatores'>;
 type Linha = [pergunta: string, resposta: string];
@@ -17,12 +18,13 @@ interface Props {
   aoVoltar: () => void;
   aoCancelar: () => void;
   aoCenario: (cenario: Cenario) => void;
+  aoResultado: (resultado: ResultadoTriagem) => void;
 }
 
 const rotulo = (valor: string | undefined, opcoes: readonly Opcao<string>[]) =>
   opcoes.find((o) => o.valor === valor)?.rotulo ?? 'Não informado';
 
-export function Revisao({ respostas, aoEditar, aoVoltar, aoCancelar, aoCenario }: Props) {
+export function Revisao({ respostas, aoEditar, aoVoltar, aoCancelar, aoCenario, aoResultado }: Props) {
   const [escolhido, setEscolhido] = useState<Cenario>();
   const sintomas: Linha[] = [[PERGUNTA_DOR, rotulo(respostas.dorNoPeito, SIM_NAO)]];
   if (respostas.dorNoPeito === 'sim') {
@@ -83,6 +85,7 @@ export function Revisao({ respostas, aoEditar, aoVoltar, aoCancelar, aoCenario }
           </Botao>
         ))}
       </section>
+      <EnvioTeste respostas={respostas} aoResultado={aoResultado} />
     </Moldura>
   );
 }

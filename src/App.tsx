@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import type { Etapa } from './etapas';
+import { MODO_TESTE } from './config';
+import { NUMERO, type Etapa } from './etapas';
+import { EmConstrucao } from './telas/EmConstrucao';
 import { Fatores } from './telas/Fatores';
 import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
@@ -9,7 +11,7 @@ import { Resultado } from './telas/Resultado';
 import { Revisao } from './telas/Revisao';
 import { Sintomas } from './telas/Sintomas';
 import { movimentoReduzido, type Cenario } from './tokens';
-import type { Respostas } from './tipos';
+import type { Respostas, ResultadoTriagem } from './tipos';
 import { menorDeIdade } from './validacao';
 
 /**
@@ -20,6 +22,7 @@ export default function App() {
   const [etapa, setEtapa] = useState<Etapa>('inicio');
   const [respostas, setRespostas] = useState<Respostas>({});
   const [cenario, setCenario] = useState<Cenario>();
+  const [resultadoApi, setResultadoApi] = useState<ResultadoTriagem>();
   /** A capa se partindo por cima da etapa seguinte. */
   const [capaSaindo, setCapaSaindo] = useState(false);
 
@@ -27,6 +30,7 @@ export default function App() {
   function limparTudo() {
     setRespostas({});
     setCenario(undefined);
+    setResultadoApi(undefined);
     setCapaSaindo(false);
     setEtapa('inicio');
   }
@@ -39,6 +43,7 @@ export default function App() {
       flushSync(() => {
         setRespostas({});
         setCenario(undefined);
+        setResultadoApi(undefined);
         setCapaSaindo(false);
         setEtapa('inicio');
       });
@@ -54,7 +59,16 @@ export default function App() {
   /** Revisão → resultado. Ao escolher o cenário, as respostas são descartadas (Fase 2, seção 1.3). */
   function verCenario(c: Cenario) {
     setRespostas({});
+    setResultadoApi(undefined);
     setCenario(c);
+    setEtapa('resultado');
+  }
+
+  function verResultadoApi(resultado: ResultadoTriagem) {
+    if (!MODO_TESTE) return;
+    setRespostas({});
+    setCenario(undefined);
+    setResultadoApi(resultado);
     setEtapa('resultado');
   }
 
@@ -96,9 +110,11 @@ export default function App() {
     fatores: <Fatores respostas={respostas} responder={responder} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} aoCancelar={limparTudo} />,
     revisao: (
       <Revisao respostas={respostas} aoEditar={setEtapa} aoVoltar={() => setEtapa('fatores')}
-        aoCancelar={limparTudo} aoCenario={verCenario} />
+        aoCancelar={limparTudo} aoCenario={verCenario} aoResultado={verResultadoApi} />
     ),
-    resultado: cenario && (
+    resultado: resultadoApi && MODO_TESTE ? (
+      <EmConstrucao numero={NUMERO.resultado} titulo="Resultado do modo teste" issue={13} aoVoltar={limparTudo} />
+    ) : cenario && (
       <Resultado
         cenario={cenario}
         aoEncerrar={limparTudo}
