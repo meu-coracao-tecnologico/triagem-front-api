@@ -156,6 +156,7 @@ body:has(.resultado) {
 .preparo-folha .cabecalho,
 .preparo-folha .corpo {
   max-width: var(--largura-max);
+  margin-inline: auto;
 }
 .preparo-titulo {
   margin: 0;
