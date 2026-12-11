@@ -3,7 +3,13 @@ import { motion, movimentoReduzido } from '../tokens';
 import './capa.css';
 
 /** A capa (pôster). Também é desenhada parada nas três partes que se separam no Começar. */
-export function Capa({ aoIniciar, pressionado = false }: { aoIniciar: () => void; pressionado?: boolean }) {
+export function Capa({
+  aoIniciar,
+  pressionado = false,
+}: {
+  aoIniciar: () => void;
+  pressionado?: boolean;
+}) {
   return (
     <div className="capa">
       <div className="capa-papel" aria-hidden="true" />
@@ -34,7 +40,11 @@ export function Capa({ aoIniciar, pressionado = false }: { aoIniciar: () => void
         <li>Sem nome, CPF ou contato</li>
         <li>Nada fica salvo</li>
       </ul>
-      <button type="button" className={pressionado ? 'capa-botao pressionado' : 'capa-botao'} onClick={aoIniciar}>
+      <button
+        type="button"
+        className={pressionado ? 'capa-botao pressionado' : 'capa-botao'}
+        onClick={aoIniciar}
+      >
         <span>Iniciar triagem</span>
         <span className="capa-tempo">5 min</span>
       </button>
@@ -64,7 +74,11 @@ export function CapaSaindo({ aoTerminar }: { aoTerminar: () => void }) {
   return (
     <div className="capa-caixa capa-saindo" aria-hidden="true" inert>
       {(['cima', 'baixo', 'faixa'] as const).map((parte) => (
-        <div key={parte} className={`capa-parte capa-parte-${parte}`} onAnimationEnd={parte === 'faixa' ? aoTerminar : undefined}>
+        <div
+          key={parte}
+          className={`capa-parte capa-parte-${parte}`}
+          onAnimationEnd={parte === 'faixa' ? aoTerminar : undefined}
+        >
           <Capa aoIniciar={() => {}} />
         </div>
       ))}

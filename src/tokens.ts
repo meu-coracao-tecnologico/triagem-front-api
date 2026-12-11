@@ -25,10 +25,28 @@ export type Cenario = 'verde' | 'amarelo' | 'vermelho';
  * O nome sempre aparece escrito: a cor nunca fala sozinha.
  * Textos da coluna "Orientação proposta" da tabela 3.4 do PDF da Fase 2.
  */
-export const cenarios: Record<Cenario, { rotulo: string; titulo: string; fundo: string; texto: string }> = {
-  verde: { rotulo: 'VERDE', titulo: 'Orientação preventiva', fundo: cores.verde, texto: cores.papel },
-  amarelo: { rotulo: 'AMARELO', titulo: 'Avaliação não emergencial', fundo: cores.amarelo, texto: cores.tinta },
-  vermelho: { rotulo: 'VERMELHO', titulo: 'Atendimento imediato', fundo: cores.vermelho, texto: cores.papel },
+export const cenarios: Record<
+  Cenario,
+  { rotulo: string; titulo: string; fundo: string; texto: string }
+> = {
+  verde: {
+    rotulo: 'VERDE',
+    titulo: 'Orientação preventiva',
+    fundo: cores.verde,
+    texto: cores.papel,
+  },
+  amarelo: {
+    rotulo: 'AMARELO',
+    titulo: 'Avaliação não emergencial',
+    fundo: cores.amarelo,
+    texto: cores.tinta,
+  },
+  vermelho: {
+    rotulo: 'VERMELHO',
+    titulo: 'Atendimento imediato',
+    fundo: cores.vermelho,
+    texto: cores.papel,
+  },
 };
 
 export const fontes = {
@@ -54,5 +72,7 @@ export const motion = {
 
 /** true quando a pessoa pediu menos movimento no sistema: pule as animações. */
 export function movimentoReduzido(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return (
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 }

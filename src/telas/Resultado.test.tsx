@@ -8,7 +8,8 @@ const tela = (cenario: Cenario) =>
   renderToStaticMarkup(<Resultado cenario={cenario} aoEncerrar={nada} aoNovaTriagem={nada} />)
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
-const html = (cenario: Cenario) => renderToStaticMarkup(<Resultado cenario={cenario} aoEncerrar={nada} aoNovaTriagem={nada} />);
+const html = (cenario: Cenario) =>
+  renderToStaticMarkup(<Resultado cenario={cenario} aoEncerrar={nada} aoNovaTriagem={nada} />);
 
 describe('Resultado dos cenários demonstrativos', () => {
   test('verde: orientação preventiva da tabela 3.4', () => {

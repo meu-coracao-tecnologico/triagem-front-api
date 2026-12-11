@@ -5,7 +5,15 @@ import { Sintomas } from './Sintomas';
 
 const nada = () => {};
 const tela = (respostas: Respostas) =>
-  renderToStaticMarkup(<Sintomas respostas={respostas} responder={nada} aoVoltar={nada} aoContinuar={nada} aoCancelar={nada} />);
+  renderToStaticMarkup(
+    <Sintomas
+      respostas={respostas}
+      responder={nada}
+      aoVoltar={nada}
+      aoContinuar={nada}
+      aoCancelar={nada}
+    />,
+  );
 
 describe('Sinais e sintomas', () => {
   test('perguntas gerais com as opções da Fase 2 (seções 3.2 e 3.3)', () => {

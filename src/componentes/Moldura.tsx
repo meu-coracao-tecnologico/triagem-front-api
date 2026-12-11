@@ -17,7 +17,16 @@ interface Props {
 const TOTAL = 6;
 
 /** Estrutura das telas internas (guia, seção 6): cabeçalho, progresso, corpo e rodapé. A faixa de teste fica no App. */
-export function Moldura({ numero, titulo, rotulo, apoio, children, rodape, className, aoCancelar }: Props) {
+export function Moldura({
+  numero,
+  titulo,
+  rotulo,
+  apoio,
+  children,
+  rodape,
+  className,
+  aoCancelar,
+}: Props) {
   const tituloRef = useRef<HTMLHeadingElement>(null);
 
   // Etapa nova: volta ao topo e leva o foco ao título, para o leitor de tela anunciar a tela.
@@ -39,7 +48,13 @@ export function Moldura({ numero, titulo, rotulo, apoio, children, rodape, class
       </header>
       <div className="progresso" aria-hidden="true">
         {Array.from({ length: TOTAL }, (_, i) =>
-          i + 1 < numero ? <i key={i} className="feito" /> : i + 1 === numero ? <i key={i} className="atual" /> : <i key={i} />,
+          i + 1 < numero ? (
+            <i key={i} className="feito" />
+          ) : i + 1 === numero ? (
+            <i key={i} className="atual" />
+          ) : (
+            <i key={i} />
+          ),
         )}
       </div>
       <main className="corpo">

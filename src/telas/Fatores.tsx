@@ -28,12 +28,35 @@ export function Fatores({ respostas, responder, aoVoltar, aoContinuar, aoCancela
     aoContinuar();
   }
   return (
-    <Moldura numero={NUMERO.fatores} titulo="Fatores de risco" aoCancelar={aoCancelar}
-      rodape={<><Botao variante="secundario" onClick={aoVoltar}>Voltar</Botao><Botao onClick={continuar}>Continuar</Botao></>}>
-      <PerguntaOpcoes nome="hipertensao" pergunta="Hipertensão" opcoes={SIM_NAO_NAOSEI}
-        valor={respostas.hipertensao} aoMudar={(hipertensao) => responder({ hipertensao })} erro={erros.hipertensao} />
-      <PerguntaOpcoes nome="diabetes" pergunta="Diabetes" opcoes={SIM_NAO_NAOSEI}
-        valor={respostas.diabetes} aoMudar={(diabetes) => responder({ diabetes })} erro={erros.diabetes} />
+    <Moldura
+      numero={NUMERO.fatores}
+      titulo="Fatores de risco"
+      aoCancelar={aoCancelar}
+      rodape={
+        <>
+          <Botao variante="secundario" onClick={aoVoltar}>
+            Voltar
+          </Botao>
+          <Botao onClick={continuar}>Continuar</Botao>
+        </>
+      }
+    >
+      <PerguntaOpcoes
+        nome="hipertensao"
+        pergunta="Hipertensão"
+        opcoes={SIM_NAO_NAOSEI}
+        valor={respostas.hipertensao}
+        aoMudar={(hipertensao) => responder({ hipertensao })}
+        erro={erros.hipertensao}
+      />
+      <PerguntaOpcoes
+        nome="diabetes"
+        pergunta="Diabetes"
+        opcoes={SIM_NAO_NAOSEI}
+        valor={respostas.diabetes}
+        aoMudar={(diabetes) => responder({ diabetes })}
+        erro={erros.diabetes}
+      />
     </Moldura>
   );
 }

@@ -20,7 +20,10 @@ const respostaJson = (status: number, corpo: unknown) =>
 describe('enviarTriagem', () => {
   test('envia só os campos da matriz para /api/triagem', async () => {
     const fetchFn = vi.fn(async () => respostaJson(200, resultado));
-    await enviarTriagem({ idade: 40, dorNoPeito: 'nao', nome: 'Fulano' } as never, fetchFn as typeof fetch);
+    await enviarTriagem(
+      { idade: 40, dorNoPeito: 'nao', nome: 'Fulano' } as never,
+      fetchFn as typeof fetch,
+    );
     const [url, opcoes] = fetchFn.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe('http://localhost:3000/api/triagem');
     expect(JSON.parse(opcoes.body as string)).toEqual({ idade: 40, dorNoPeito: 'nao' });
@@ -32,7 +35,8 @@ describe('enviarTriagem', () => {
   });
 
   test('devolve a mensagem de erro da API', async () => {
-    const r = await enviarTriagem({}, (async () => respostaJson(400, { erro: 'O corpo não é um JSON válido.' })) as typeof fetch);
+    const r = await enviarTriagem({}, (async () =>
+      respostaJson(400, { erro: 'O corpo não é um JSON válido.' })) as typeof fetch);
     expect(r).toEqual({ ok: false, mensagem: 'O corpo não é um JSON válido.' });
   });
 

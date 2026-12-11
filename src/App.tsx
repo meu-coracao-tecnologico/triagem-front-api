@@ -107,26 +107,47 @@ export default function App() {
         aoCancelar={limparTudo}
       />
     ),
-    fatores: <Fatores respostas={respostas} responder={responder} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} aoCancelar={limparTudo} />,
-    revisao: (
-      <Revisao respostas={respostas} aoEditar={setEtapa} aoVoltar={() => setEtapa('fatores')}
-        aoCancelar={limparTudo} aoCenario={verCenario} aoResultado={verResultadoApi} />
-    ),
-    resultado: resultadoApi && MODO_TESTE ? (
-      <ResultadoTeste resultado={resultadoApi} aoEncerrar={limparTudo} aoNovaTriagem={() => {
-        limparTudo();
-        setEtapa('perfil');
-      }} />
-    ) : cenario && (
-      <Resultado
-        cenario={cenario}
-        aoEncerrar={limparTudo}
-        aoNovaTriagem={() => {
-          limparTudo();
-          setEtapa('perfil');
-        }}
+    fatores: (
+      <Fatores
+        respostas={respostas}
+        responder={responder}
+        aoVoltar={() => setEtapa('sintomas')}
+        aoContinuar={() => setEtapa('revisao')}
+        aoCancelar={limparTudo}
       />
     ),
+    revisao: (
+      <Revisao
+        respostas={respostas}
+        aoEditar={setEtapa}
+        aoVoltar={() => setEtapa('fatores')}
+        aoCancelar={limparTudo}
+        aoCenario={verCenario}
+        aoResultado={verResultadoApi}
+      />
+    ),
+    resultado:
+      resultadoApi && MODO_TESTE ? (
+        <ResultadoTeste
+          resultado={resultadoApi}
+          aoEncerrar={limparTudo}
+          aoNovaTriagem={() => {
+            limparTudo();
+            setEtapa('perfil');
+          }}
+        />
+      ) : (
+        cenario && (
+          <Resultado
+            cenario={cenario}
+            aoEncerrar={limparTudo}
+            aoNovaTriagem={() => {
+              limparTudo();
+              setEtapa('perfil');
+            }}
+          />
+        )
+      ),
     encerrado: <Encerrado aoVoltarAoInicio={limparTudo} />,
   };
 

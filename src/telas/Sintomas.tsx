@@ -5,7 +5,16 @@ import { focarPrimeiroErro } from '../componentes/foco';
 import { Moldura } from '../componentes/Moldura';
 import { PerguntaOpcoes } from '../componentes/PerguntaOpcoes';
 import { NUMERO } from '../etapas';
-import { PERGUNTA_DESMAIO, PERGUNTA_DOR, PERGUNTA_IRRADIACAO, PERGUNTA_LOCAL, PERGUNTAS_DOR, PERGUNTAS_GERAIS, SIM_NAO, SIM_NAO_NAOSEI } from '../textos';
+import {
+  PERGUNTA_DESMAIO,
+  PERGUNTA_DOR,
+  PERGUNTA_IRRADIACAO,
+  PERGUNTA_LOCAL,
+  PERGUNTAS_DOR,
+  PERGUNTAS_GERAIS,
+  SIM_NAO,
+  SIM_NAO_NAOSEI,
+} from '../textos';
 import type { Respostas } from '../tipos';
 import { errosSintomas, mudancaDor } from '../validacao';
 
@@ -45,7 +54,14 @@ export function Sintomas({ respostas, responder, aoVoltar, aoContinuar, aoCancel
         </>
       }
     >
-      <PerguntaOpcoes nome="dorNoPeito" pergunta={PERGUNTA_DOR} opcoes={SIM_NAO} valor={respostas.dorNoPeito} aoMudar={(v) => responder(mudancaDor('dorNoPeito', v))} erro={erros.dorNoPeito} />
+      <PerguntaOpcoes
+        nome="dorNoPeito"
+        pergunta={PERGUNTA_DOR}
+        opcoes={SIM_NAO}
+        valor={respostas.dorNoPeito}
+        aoMudar={(v) => responder(mudancaDor('dorNoPeito', v))}
+        erro={erros.dorNoPeito}
+      />
       {respostas.dorNoPeito === 'sim' && (
         <div className="condicional">
           {(Object.keys(PERGUNTAS_DOR) as (keyof typeof PERGUNTAS_DOR)[]).map((campo) => (
@@ -60,9 +76,22 @@ export function Sintomas({ respostas, responder, aoVoltar, aoContinuar, aoCancel
               empilhar={campo === 'tempoDor' || campo === 'intensidade'}
             />
           ))}
-          <PerguntaOpcoes nome="irradiacao" pergunta={PERGUNTA_IRRADIACAO} opcoes={SIM_NAO} valor={respostas.irradiacao} aoMudar={(v) => responder(mudancaDor('irradiacao', v))} erro={erros.irradiacao} />
+          <PerguntaOpcoes
+            nome="irradiacao"
+            pergunta={PERGUNTA_IRRADIACAO}
+            opcoes={SIM_NAO}
+            valor={respostas.irradiacao}
+            aoMudar={(v) => responder(mudancaDor('irradiacao', v))}
+            erro={erros.irradiacao}
+          />
           {respostas.irradiacao === 'sim' && (
-            <CampoTexto id="localIrradiacao" rotulo={PERGUNTA_LOCAL} apoio="Opcional." valor={respostas.localIrradiacao} aoMudar={(localIrradiacao) => responder({ localIrradiacao })} />
+            <CampoTexto
+              id="localIrradiacao"
+              rotulo={PERGUNTA_LOCAL}
+              apoio="Opcional."
+              valor={respostas.localIrradiacao}
+              aoMudar={(localIrradiacao) => responder({ localIrradiacao })}
+            />
           )}
         </div>
       )}
@@ -77,7 +106,14 @@ export function Sintomas({ respostas, responder, aoVoltar, aoContinuar, aoCancel
           erro={erros[campo]}
         />
       ))}
-      <PerguntaOpcoes nome="desmaio" pergunta={PERGUNTA_DESMAIO} opcoes={SIM_NAO_NAOSEI} valor={respostas.desmaio} aoMudar={(desmaio) => responder({ desmaio })} erro={erros.desmaio} />
+      <PerguntaOpcoes
+        nome="desmaio"
+        pergunta={PERGUNTA_DESMAIO}
+        opcoes={SIM_NAO_NAOSEI}
+        valor={respostas.desmaio}
+        aoMudar={(desmaio) => responder({ desmaio })}
+        erro={erros.desmaio}
+      />
     </Moldura>
   );
 }

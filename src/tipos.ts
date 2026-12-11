@@ -51,7 +51,20 @@ export interface ErroApi {
 }
 
 export const CAMPOS: (keyof Respostas)[] = [
-  'idade', 'sexo', 'dorNoPeito', 'dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino',
-  'irradiacao', 'localIrradiacao', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes',
-  'desmaio', 'hipertensao', 'diabetes',
+  'idade',
+  'sexo',
+  'dorNoPeito',
+  'dorAtual',
+  'tempoDor',
+  'intensidade',
+  'inicioRepentino',
+  'irradiacao',
+  'localIrradiacao',
+  'faltaDeAr',
+  'suorFrio',
+  'tontura',
+  'palpitacoes',
+  'desmaio',
+  'hipertensao',
+  'diabetes',
 ];

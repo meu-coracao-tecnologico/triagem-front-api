@@ -17,10 +17,24 @@ describe('perfil', () => {
 });
 
 describe('sinais e sintomas: perguntas gerais', () => {
-  const todas = { dorNoPeito: 'nao', faltaDeAr: 'nao', suorFrio: 'nao', tontura: 'sim', palpitacoes: 'nao', desmaio: 'naosabe' } as const;
+  const todas = {
+    dorNoPeito: 'nao',
+    faltaDeAr: 'nao',
+    suorFrio: 'nao',
+    tontura: 'sim',
+    palpitacoes: 'nao',
+    desmaio: 'naosabe',
+  } as const;
 
   test('as seis perguntas são obrigatórias', () => {
-    expect(Object.keys(errosSintomas({}))).toEqual(['dorNoPeito', 'faltaDeAr', 'suorFrio', 'tontura', 'palpitacoes', 'desmaio']);
+    expect(Object.keys(errosSintomas({}))).toEqual([
+      'dorNoPeito',
+      'faltaDeAr',
+      'suorFrio',
+      'tontura',
+      'palpitacoes',
+      'desmaio',
+    ]);
     expect(errosSintomas(todas)).toEqual({});
   });
 
@@ -30,11 +44,29 @@ describe('sinais e sintomas: perguntas gerais', () => {
 });
 
 describe('sinais e sintomas: perguntas sobre a dor', () => {
-  const gerais = { faltaDeAr: 'nao', suorFrio: 'nao', tontura: 'nao', palpitacoes: 'nao', desmaio: 'nao' } as const;
-  const dor = { dorAtual: 'sim', tempoDor: 'menos15', intensidade: 'leve', inicioRepentino: 'naosabe', irradiacao: 'nao' } as const;
+  const gerais = {
+    faltaDeAr: 'nao',
+    suorFrio: 'nao',
+    tontura: 'nao',
+    palpitacoes: 'nao',
+    desmaio: 'nao',
+  } as const;
+  const dor = {
+    dorAtual: 'sim',
+    tempoDor: 'menos15',
+    intensidade: 'leve',
+    inicioRepentino: 'naosabe',
+    irradiacao: 'nao',
+  } as const;
 
   test('com dor no peito, as cinco perguntas da dor são obrigatórias; o local não', () => {
-    expect(Object.keys(errosSintomas({ ...gerais, dorNoPeito: 'sim' }))).toEqual(['dorAtual', 'tempoDor', 'intensidade', 'inicioRepentino', 'irradiacao']);
+    expect(Object.keys(errosSintomas({ ...gerais, dorNoPeito: 'sim' }))).toEqual([
+      'dorAtual',
+      'tempoDor',
+      'intensidade',
+      'inicioRepentino',
+      'irradiacao',
+    ]);
     expect(errosSintomas({ ...gerais, dorNoPeito: 'sim', ...dor })).toEqual({});
     expect(errosSintomas({ ...gerais, dorNoPeito: 'sim', ...dor, irradiacao: 'sim' })).toEqual({});
   });
@@ -57,7 +89,10 @@ describe('sinais e sintomas: perguntas sobre a dor', () => {
   });
 
   test('irradiação Não apaga o local', () => {
-    expect(mudancaDor('irradiacao', 'nao')).toEqual({ irradiacao: 'nao', localIrradiacao: undefined });
+    expect(mudancaDor('irradiacao', 'nao')).toEqual({
+      irradiacao: 'nao',
+      localIrradiacao: undefined,
+    });
     expect(mudancaDor('irradiacao', 'sim')).toEqual({ irradiacao: 'sim' });
   });
 });

@@ -36,7 +36,11 @@ export function Resultado({ cenario, aoEncerrar, aoNovaTriagem }: Props) {
             <Botao variante="secundario" onClick={aoEncerrar}>
               Encerrar
             </Botao>
-            <Botao variante={cheio ? 'secundario' : 'escuro'} className="nova" onClick={aoNovaTriagem}>
+            <Botao
+              variante={cheio ? 'secundario' : 'escuro'}
+              className="nova"
+              onClick={aoNovaTriagem}
+            >
               Iniciar nova triagem
             </Botao>
           </>

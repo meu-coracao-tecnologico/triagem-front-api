@@ -11,15 +11,28 @@ const controle = vi.hoisted(() => ({
   atualizacoes: [] as unknown[],
   desmontar: [] as (() => void)[],
 }));
-vi.mock('../config', () => ({ get MODO_TESTE() { return controle.modo; } }));
-vi.mock('../api', async (original) => ({ ...await original<typeof import('../api')>(), enviarTriagem: vi.fn() }));
+vi.mock('../config', () => ({
+  get MODO_TESTE() {
+    return controle.modo;
+  },
+}));
+vi.mock('../api', async (original) => ({
+  ...(await original<typeof import('../api')>()),
+  enviarTriagem: vi.fn(),
+}));
 vi.mock('react', async (original) => {
   const react = await original<typeof import('react')>();
   return {
     ...react,
     useState<T>(inicial?: T | (() => T)) {
       const [estado, atualizar] = react.useState(inicial);
-      return [estado, (valor: Parameters<typeof atualizar>[0]) => { controle.atualizacoes.push(valor); atualizar(valor); }];
+      return [
+        estado,
+        (valor: Parameters<typeof atualizar>[0]) => {
+          controle.atualizacoes.push(valor);
+          atualizar(valor);
+        },
+      ];
     },
     useEffect(efeito: () => void | (() => void)) {
       const limpar = efeito();
@@ -29,15 +42,25 @@ vi.mock('react', async (original) => {
 });
 vi.mock('../componentes/Botao', async (original) => {
   const { Botao } = await original<typeof import('../componentes/Botao')>();
-  return { Botao(props: ButtonHTMLAttributes<HTMLButtonElement>) {
-    controle.clicar = props.onClick as (() => Promise<void>) | undefined;
-    return <Botao {...props} />;
-  } };
+  return {
+    Botao(props: ButtonHTMLAttributes<HTMLButtonElement>) {
+      controle.clicar = props.onClick as (() => Promise<void>) | undefined;
+      return <Botao {...props} />;
+    },
+  };
 });
 
 const resultado: ResultadoTriagem = {
-  modoTeste: true, elegivel: true, nivel: 'verde', criterios: [], fatoresDeRisco: [], pendentes: [],
-  orientacao: 'Orientação fictícia', matrizVersao: 'v1', matrizValidada: false, avisos: ['Aviso fictício'],
+  modoTeste: true,
+  elegivel: true,
+  nivel: 'verde',
+  criterios: [],
+  fatoresDeRisco: [],
+  pendentes: [],
+  orientacao: 'Orientação fictícia',
+  matrizVersao: 'v1',
+  matrizValidada: false,
+  avisos: ['Aviso fictício'],
 };
 beforeEach(() => {
   controle.modo = true;
@@ -61,7 +84,11 @@ test('mostra o botão e a instrução de usar apenas respostas fictícias', () =
 
 test('um envio por vez, com estado de espera e encaminhamento do resultado', async () => {
   let resolver!: (retorno: RetornoTriagem) => void;
-  vi.mocked(enviarTriagem).mockReturnValue(new Promise((r) => { resolver = r; }));
+  vi.mocked(enviarTriagem).mockReturnValue(
+    new Promise((r) => {
+      resolver = r;
+    }),
+  );
   const respostas: Respostas = Object.freeze({ idade: 40, hipertensao: 'naosabe' });
   const aoResultado = vi.fn();
   renderToStaticMarkup(<EnvioTeste respostas={respostas} aoResultado={aoResultado} />);
@@ -91,7 +118,11 @@ test('falha de conexão mostra a mensagem e preserva as respostas para tentar de
 
 test('resposta atrasada é ignorada depois de cancelar ou sair da revisão', async () => {
   let resolver!: (retorno: RetornoTriagem) => void;
-  vi.mocked(enviarTriagem).mockReturnValue(new Promise((r) => { resolver = r; }));
+  vi.mocked(enviarTriagem).mockReturnValue(
+    new Promise((r) => {
+      resolver = r;
+    }),
+  );
   const aoResultado = vi.fn();
   renderToStaticMarkup(<EnvioTeste respostas={{}} aoResultado={aoResultado} />);
   const pendente = controle.clicar!();

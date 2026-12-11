@@ -15,7 +15,10 @@
   border-radius: var(--raio);
   font: 700 17px/1.2 var(--fonte-texto);
   cursor: pointer;
-  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao),
+    border-color var(--transicao);
 }
 .botao-principal {
   background: var(--cor-marca);
@@ -92,7 +95,10 @@
   font-size: 16px;
   text-align: center;
   cursor: pointer;
-  transition: background-color var(--transicao), color var(--transicao), border-color var(--transicao);
+  transition:
+    background-color var(--transicao),
+    color var(--transicao),
+    border-color var(--transicao);
 }
 .opcoes-coluna .opcao span {
   justify-content: flex-start;
@@ -317,4 +323,3 @@
   color: inherit;
   font: 400 17px var(--fonte-texto);
 }
-
