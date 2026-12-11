@@ -22,6 +22,7 @@ cp .env.example .env.local   # ajuste se precisar
 npm run dev                  # http://localhost:5173
 npm test                     # testes (Vitest)
 npm run lint                 # verificação de código (oxlint)
+npm run format               # formata com Prettier
 npm run build                # checa os tipos e gera dist/
 ```
 

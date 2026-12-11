@@ -18,7 +18,9 @@ export function EnvioTeste({ respostas, aoResultado }: Props) {
   const ativo = useRef(true);
   useEffect(() => {
     ativo.current = true;
-    return () => { ativo.current = false; };
+    return () => {
+      ativo.current = false;
+    };
   }, []);
 
   async function enviar() {
@@ -38,12 +40,26 @@ export function EnvioTeste({ respostas, aoResultado }: Props) {
   if (!MODO_TESTE) return null;
   return (
     <section className="revisao-bloco" aria-label="Teste da equipe">
-      <p id="aviso-envio-teste" className="apoio">Use apenas respostas fictícias</p>
-      <Botao className="envio-teste" disabled={enviando} aria-busy={enviando} aria-describedby="aviso-envio-teste" onClick={enviar}>
+      <p id="aviso-envio-teste" className="apoio">
+        Use apenas respostas fictícias
+      </p>
+      <Botao
+        className="envio-teste"
+        disabled={enviando}
+        aria-busy={enviando}
+        aria-describedby="aviso-envio-teste"
+        onClick={enviar}
+      >
         {enviando ? 'Enviando...' : 'Enviar para a API (teste da equipe)'}
       </Botao>
-      <div role="status" aria-live="polite">{enviando && <p className="apoio">Enviando...</p>}</div>
-      {mensagem && <div role="alert"><MensagemErro id="erro-envio-teste">{mensagem}</MensagemErro></div>}
+      <div role="status" aria-live="polite">
+        {enviando && <p className="apoio">Enviando...</p>}
+      </div>
+      {mensagem && (
+        <div role="alert">
+          <MensagemErro id="erro-envio-teste">{mensagem}</MensagemErro>
+        </div>
+      )}
     </section>
   );
 }

@@ -9,12 +9,20 @@ test('fatores exigem as duas respostas, sem tratar Não sei como ausência', () 
   expect(errosFatores({ hipertensao: 'sim' })).toEqual({ diabetes: MSG.responda });
   expect(errosFatores({ diabetes: 'nao' })).toEqual({ hipertensao: MSG.responda });
   for (const hipertensao of ['sim', 'nao', 'naosabe'] as const) {
-    for (const diabetes of ['sim', 'nao', 'naosabe'] as const) expect(errosFatores({ hipertensao, diabetes })).toEqual({});
+    for (const diabetes of ['sim', 'nao', 'naosabe'] as const)
+      expect(errosFatores({ hipertensao, diabetes })).toEqual({});
   }
 });
 test('dois grupos de radios com Sim, Não e Não sei preservam os valores', () => {
-  const h = renderToStaticMarkup(<Fatores respostas={{ hipertensao: 'naosabe', diabetes: 'sim' }}
-    responder={nada} aoVoltar={nada} aoContinuar={nada} aoCancelar={nada} />);
+  const h = renderToStaticMarkup(
+    <Fatores
+      respostas={{ hipertensao: 'naosabe', diabetes: 'sim' }}
+      responder={nada}
+      aoVoltar={nada}
+      aoContinuar={nada}
+      aoCancelar={nada}
+    />,
+  );
   expect(h).toContain('Fatores de risco');
   expect(h).toContain('Hipertensão');
   expect(h).toContain('Diabetes');

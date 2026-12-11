@@ -19,7 +19,8 @@ export const PERGUNTAS_GERAIS = {
 } as const;
 
 export const PERGUNTA_DOR = 'Você apresenta dor no peito?';
-export const PERGUNTA_DESMAIO = 'Você apresentou desmaio ou perda de consciência junto com os sintomas?';
+export const PERGUNTA_DESMAIO =
+  'Você apresentou desmaio ou perda de consciência junto com os sintomas?';
 
 /** Perguntas complementares da dor (seção 3.3) e irradiação (seções 1.2 e 3.2). */
 export const PERGUNTAS_DOR = {
@@ -52,13 +53,17 @@ export const PERGUNTA_LOCAL = 'Para onde a dor se espalha?';
  * Título e rótulo de cada cenário ficam em src/tokens.ts (cenarios).
  */
 export const ORIENTACAO = {
-  verde: 'Mantenha o acompanhamento periódico da sua saúde. Este resultado não significa ausência de doença.',
-  amarelo: 'Procure avaliação de um profissional de saúde, sem adiar o atendimento se os sintomas piorarem.',
-  vermelho: 'Procure atendimento de emergência imediatamente. Em situação de emergência, ligue para o SAMU pelo 192.',
+  verde:
+    'Mantenha o acompanhamento periódico da sua saúde. Este resultado não significa ausência de doença.',
+  amarelo:
+    'Procure avaliação de um profissional de saúde, sem adiar o atendimento se os sintomas piorarem.',
+  vermelho:
+    'Procure atendimento de emergência imediatamente. Em situação de emergência, ligue para o SAMU pelo 192.',
 } as const;
 
 /** Avisos de toda tela de resultado (constituição, princípio II; RNF03). Não encurte. */
-export const AVISO_DIAGNOSTICO = 'Este sistema não emite diagnóstico e não substitui a avaliação médica. Em caso de emergência, ligue 192 (SAMU).';
+export const AVISO_DIAGNOSTICO =
+  'Este sistema não emite diagnóstico e não substitui a avaliação médica. Em caso de emergência, ligue 192 (SAMU).';
 export const AVISO_CENARIO =
   'Este cenário foi escolhido manualmente para a demonstração e não é uma classificação das suas respostas. ' +
   'A Matriz de Decisão v1 não tem validação de profissional de saúde e serve só como meio de teste.';

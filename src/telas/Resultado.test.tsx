@@ -8,7 +8,8 @@ const tela = (cenario: Cenario) =>
   renderToStaticMarkup(<Resultado cenario={cenario} aoEncerrar={nada} aoNovaTriagem={nada} />)
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ');
-const html = (cenario: Cenario) => renderToStaticMarkup(<Resultado cenario={cenario} aoEncerrar={nada} aoNovaTriagem={nada} />);
+const html = (cenario: Cenario) =>
+  renderToStaticMarkup(<Resultado cenario={cenario} aoEncerrar={nada} aoNovaTriagem={nada} />);
 
 describe('Resultado dos cenários demonstrativos', () => {
   test('verde: orientação preventiva da tabela 3.4', () => {
@@ -54,6 +55,6 @@ describe('Preparando o cenário: o coração muda para a cor do cenário', () =>
     const { readFileSync } = await import('node:fs');
     const css = readFileSync(new URL('./resultado.css', import.meta.url), 'utf8');
     expect(css).toMatch(/preparo-troca 0s var\(--cheio\) forwards/);
-    expect(css).toMatch(/@keyframes preparo-troca \{\s*to \{ background: var\(--c\);/);
+    expect(css).toMatch(/@keyframes preparo-troca \{\s*to \{\s*background: var\(--c\);/);
   });
 });

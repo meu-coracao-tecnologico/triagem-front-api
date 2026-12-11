@@ -8,13 +8,15 @@ Front em React + TypeScript (Vite) da versão com back-end. Spec: `specs/001-fro
 
 ```bash
 npm ci
-npm run lint
+npm run lint                    # oxlint; aviso também reprova
+npm run format                  # formata com Prettier (aspas simples, 100 colunas; .md fica de fora)
+npm run format:check            # só confere a formatação
 npm test                        # todos
 npx vitest run src/api.test.ts  # um arquivo
 npm run build                   # checa tipos e gera dist/
 npm run dev                     # http://localhost:5173
 ```
-O CI (`testes.yml`) roda a cada push na `main` e em todo PR. Depois de cada deploy de produção na Vercel, o `smoke.yml` confere https://triagem-front-api.vercel.app (a página e o JavaScript carregam); também dá para rodar à mão na aba Actions.
+O CI (`testes.yml`) confere formatação, lint, testes e build a cada push na `main` e em todo PR. Depois de cada deploy de produção na Vercel, o `smoke.yml` confere https://triagem-front-api.vercel.app (a página e o JavaScript carregam); também dá para rodar à mão na aba Actions.
 
 ## Armadilhas
 

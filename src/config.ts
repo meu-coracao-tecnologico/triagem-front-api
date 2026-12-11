@@ -4,7 +4,10 @@
  */
 
 /** Endereço da triagem-api, sem barra no final. */
-export const API_URL: string = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000').replace(/\/$/, '');
+export const API_URL: string = (import.meta.env.VITE_API_URL ?? 'http://localhost:3000').replace(
+  /\/$/,
+  '',
+);
 
 /**
  * Liga o envio das respostas para a API. Só para testes da equipe, com

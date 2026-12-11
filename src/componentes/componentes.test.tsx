@@ -35,7 +35,15 @@ describe('PerguntaOpcoes', () => {
   ] as const;
 
   test('fieldset com legenda e um radio por opção, marcando o valor atual', () => {
-    const h = html(<PerguntaOpcoes nome="faltaDeAr" pergunta="Você apresenta falta de ar?" opcoes={opcoes} valor="nao" aoMudar={nada} />);
+    const h = html(
+      <PerguntaOpcoes
+        nome="faltaDeAr"
+        pergunta="Você apresenta falta de ar?"
+        opcoes={opcoes}
+        valor="nao"
+        aoMudar={nada}
+      />,
+    );
     expect(h).toContain('<fieldset class="pergunta">');
     expect(h).toContain('<legend class="pergunta-texto">Você apresenta falta de ar?</legend>');
     expect(h.match(/type="radio"/g)).toHaveLength(2);
@@ -46,22 +54,48 @@ describe('PerguntaOpcoes', () => {
 
   test('com erro: mensagem ligada por aria-describedby', () => {
     const h = html(
-      <PerguntaOpcoes nome="faltaDeAr" pergunta="P" opcoes={opcoes} valor={undefined} aoMudar={nada} erro="Responda esta pergunta para continuar." />,
+      <PerguntaOpcoes
+        nome="faltaDeAr"
+        pergunta="P"
+        opcoes={opcoes}
+        valor={undefined}
+        aoMudar={nada}
+        erro="Responda esta pergunta para continuar."
+      />,
     );
     expect(h).toContain('<fieldset class="pergunta com-erro" aria-describedby="faltaDeAr-erro">');
-    expect(h).toContain('<p id="faltaDeAr-erro" class="erro">Responda esta pergunta para continuar.</p>');
+    expect(h).toContain(
+      '<p id="faltaDeAr-erro" class="erro">Responda esta pergunta para continuar.</p>',
+    );
   });
 
   test('empilhar põe as opções em coluna', () => {
-    expect(html(<PerguntaOpcoes nome="x" pergunta="P" opcoes={opcoes} valor={undefined} aoMudar={nada} empilhar />)).toContain(
-      'class="opcoes opcoes-coluna"',
-    );
+    expect(
+      html(
+        <PerguntaOpcoes
+          nome="x"
+          pergunta="P"
+          opcoes={opcoes}
+          valor={undefined}
+          aoMudar={nada}
+          empilhar
+        />,
+      ),
+    ).toContain('class="opcoes opcoes-coluna"');
   });
 });
 
 describe('CampoNumero', () => {
   test('label ligado ao campo, teclado numérico e unidade', () => {
-    const h = html(<CampoNumero id="idade" rotulo="Qual a sua idade?" valor={52} aoMudar={nada} unidade="anos" />);
+    const h = html(
+      <CampoNumero
+        id="idade"
+        rotulo="Qual a sua idade?"
+        valor={52}
+        aoMudar={nada}
+        unidade="anos"
+      />,
+    );
     expect(h).toContain('<label for="idade" class="pergunta-texto">Qual a sua idade?</label>');
     expect(h).toMatch(/<input id="idade" type="text" inputMode="numeric"[^>]* value="52"/);
     expect(h).toContain('autoComplete="off"');
@@ -70,7 +104,15 @@ describe('CampoNumero', () => {
   });
 
   test('com erro: aria-invalid e aria-describedby', () => {
-    const h = html(<CampoNumero id="idade" rotulo="Idade" valor={undefined} aoMudar={nada} erro="Informe a sua idade." />);
+    const h = html(
+      <CampoNumero
+        id="idade"
+        rotulo="Idade"
+        valor={undefined}
+        aoMudar={nada}
+        erro="Informe a sua idade."
+      />,
+    );
     expect(h).toContain('aria-invalid="true" aria-describedby="idade-erro"');
     expect(h).toContain('<p id="idade-erro" class="erro">Informe a sua idade.</p>');
   });

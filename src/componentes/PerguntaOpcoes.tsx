@@ -18,15 +18,32 @@ interface Props<T extends string> {
 }
 
 /** Pergunta de escolha única (Sim / Não / Não sei...). Radios de verdade: setas e Tab funcionam. */
-export function PerguntaOpcoes<T extends string>({ nome, pergunta, opcoes, valor, aoMudar, erro, empilhar }: Props<T>) {
+export function PerguntaOpcoes<T extends string>({
+  nome,
+  pergunta,
+  opcoes,
+  valor,
+  aoMudar,
+  erro,
+  empilhar,
+}: Props<T>) {
   const idErro = `${nome}-erro`;
   return (
-    <fieldset className={erro ? 'pergunta com-erro' : 'pergunta'} aria-describedby={erro ? idErro : undefined}>
+    <fieldset
+      className={erro ? 'pergunta com-erro' : 'pergunta'}
+      aria-describedby={erro ? idErro : undefined}
+    >
       <legend className="pergunta-texto">{pergunta}</legend>
       <div className={empilhar ? 'opcoes opcoes-coluna' : 'opcoes'}>
         {opcoes.map((o) => (
           <label key={o.valor} className="opcao">
-            <input type="radio" name={nome} value={o.valor} checked={valor === o.valor} onChange={() => aoMudar(o.valor)} />
+            <input
+              type="radio"
+              name={nome}
+              value={o.valor}
+              checked={valor === o.valor}
+              onChange={() => aoMudar(o.valor)}
+            />
             <span>{o.rotulo}</span>
           </label>
         ))}

@@ -6,12 +6,23 @@ import { describe, expect, test } from 'vitest';
 /** Código do app (sem os testes): nada de respostas fora do estado do React (RNF02, LGPD). */
 function arquivos(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
-    e.isDirectory() ? arquivos(join(dir, e.name)) : /\.(ts|tsx)$/.test(e.name) && !/\.test\./.test(e.name) ? [join(dir, e.name)] : [],
+    e.isDirectory()
+      ? arquivos(join(dir, e.name))
+      : /\.(ts|tsx)$/.test(e.name) && !/\.test\./.test(e.name)
+        ? [join(dir, e.name)]
+        : [],
   );
 }
 // Sem comentários: o que conta é o código que roda.
-const semComentarios = (s: string) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
-const codigo = arquivos(join(__dirname)).map((f) => ({ f, s: semComentarios(readFileSync(f, 'utf8')) }));
+const semComentarios = (s: string) =>
+  s
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^\s*\/\/.*$/gm, '')
+    .replace(/\{\/\*[\s\S]*?\*\/\}/g, '');
+const codigo = arquivos(join(__dirname)).map((f) => ({
+  f,
+  s: semComentarios(readFileSync(f, 'utf8')),
+}));
 
 describe('nada é guardado', () => {
   test.each([
@@ -26,7 +37,11 @@ describe('nada é guardado', () => {
   });
 
   test('só src/api.ts faz requisição, e só para a triagem-api', () => {
-    expect(codigo.filter(({ s }) => /\bfetch\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(s)).map(({ f }) => f.replace(__dirname, ''))).toEqual(['/api.ts']);
+    expect(
+      codigo
+        .filter(({ s }) => /\bfetch\b|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(s))
+        .map(({ f }) => f.replace(__dirname, '')),
+    ).toEqual(['/api.ts']);
   });
 
   test('o App apaga tudo ao sair da página e ao voltar do cache do navegador', () => {

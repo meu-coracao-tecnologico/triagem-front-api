@@ -4,7 +4,12 @@ import { Moldura } from './Moldura';
 
 describe('Moldura', () => {
   const h = renderToStaticMarkup(
-    <Moldura numero={3} titulo="Como você está agora" apoio="Uma pergunta por vez." rodape={<button>Continuar</button>}>
+    <Moldura
+      numero={3}
+      titulo="Como você está agora"
+      apoio="Uma pergunta por vez."
+      rodape={<button>Continuar</button>}
+    >
       <p>corpo</p>
     </Moldura>,
   );
@@ -28,7 +33,11 @@ describe('Moldura', () => {
 
   test('cancelar só aparece quando a tela pede', () => {
     expect(h).not.toContain('Cancelar');
-    const c = renderToStaticMarkup(<Moldura numero={2} titulo="T" rodape={null} aoCancelar={() => {}} />);
-    expect(c).toContain('<button type="button" class="cancelar">Cancelar e apagar as respostas</button>');
+    const c = renderToStaticMarkup(
+      <Moldura numero={2} titulo="T" rodape={null} aoCancelar={() => {}} />,
+    );
+    expect(c).toContain(
+      '<button type="button" class="cancelar">Cancelar e apagar as respostas</button>',
+    );
   });
 });

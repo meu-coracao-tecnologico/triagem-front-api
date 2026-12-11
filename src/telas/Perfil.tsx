@@ -52,8 +52,23 @@ export function Perfil({ respostas, responder, aoVoltar, aoContinuar, aoCancelar
         </>
       }
     >
-      <CampoNumero id="idade" rotulo="Qual a sua idade?" unidade="anos" valor={respostas.idade} aoMudar={(idade) => responder({ idade })} erro={erros.idade} />
-      <PerguntaOpcoes nome="sexo" pergunta="Sexo" opcoes={SEXO} valor={respostas.sexo} aoMudar={(sexo) => responder({ sexo })} erro={erros.sexo} empilhar />
+      <CampoNumero
+        id="idade"
+        rotulo="Qual a sua idade?"
+        unidade="anos"
+        valor={respostas.idade}
+        aoMudar={(idade) => responder({ idade })}
+        erro={erros.idade}
+      />
+      <PerguntaOpcoes
+        nome="sexo"
+        pergunta="Sexo"
+        opcoes={SEXO}
+        valor={respostas.sexo}
+        aoMudar={(sexo) => responder({ sexo })}
+        erro={erros.sexo}
+        empilhar
+      />
     </Moldura>
   );
 }
