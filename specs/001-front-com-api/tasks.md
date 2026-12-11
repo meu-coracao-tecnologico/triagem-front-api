@@ -32,7 +32,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 ## Fase 4: Modo teste da equipe (História 3, P2)
 
 - [x] T015 [US3] Botão "Enviar para a API (teste da equipe)" só com `MODO_TESTE`, estado "Enviando..." e mensagem de erro (#11)
-- [ ] T016 [US3] Resultado do modo teste com nível, orientação, critérios e todos os `avisos` (#13)
+- [x] T016 [US3] Resultado do modo teste com nível, orientação, critérios e todos os `avisos` (#13)
 
 ## Fase 5: Publicação e qualidade
 
