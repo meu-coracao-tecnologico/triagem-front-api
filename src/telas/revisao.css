@@ -41,6 +41,12 @@
   color: var(--cenario-texto);
   border-color: var(--cenario-fundo);
 }
+/* Mantém a cor do cenário no hover; só a borda muda (guia, seção 7). */
+.botao.revisao-cenario:hover {
+  background: var(--cenario-fundo);
+  color: var(--cenario-texto);
+  border-color: var(--cor-tinta);
+}
 .revisao-verde { --cenario-fundo: var(--cor-verde); --cenario-texto: var(--cor-papel); }
 .revisao-amarelo { --cenario-fundo: var(--cor-amarelo); --cenario-texto: var(--cor-tinta); }
 .revisao-vermelho { --cenario-fundo: var(--cor-vermelho); --cenario-texto: var(--cor-papel); }
