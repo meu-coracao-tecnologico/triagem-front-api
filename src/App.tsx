@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { MODO_TESTE } from './config';
-import { NUMERO, type Etapa } from './etapas';
-import { EmConstrucao } from './telas/EmConstrucao';
+import type { Etapa } from './etapas';
 import { Fatores } from './telas/Fatores';
 import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
 import { Perfil } from './telas/Perfil';
 import { Resultado } from './telas/Resultado';
+import { ResultadoTeste } from './telas/ResultadoTeste';
 import { Revisao } from './telas/Revisao';
 import { Sintomas } from './telas/Sintomas';
 import { movimentoReduzido, type Cenario } from './tokens';
@@ -113,7 +113,10 @@ export default function App() {
         aoCancelar={limparTudo} aoCenario={verCenario} aoResultado={verResultadoApi} />
     ),
     resultado: resultadoApi && MODO_TESTE ? (
-      <EmConstrucao numero={NUMERO.resultado} titulo="Resultado do modo teste" issue={13} aoVoltar={limparTudo} />
+      <ResultadoTeste resultado={resultadoApi} aoEncerrar={limparTudo} aoNovaTriagem={() => {
+        limparTudo();
+        setEtapa('perfil');
+      }} />
     ) : cenario && (
       <Resultado
         cenario={cenario}
