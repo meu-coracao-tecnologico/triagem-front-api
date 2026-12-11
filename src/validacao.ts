@@ -38,3 +38,12 @@ export function mudancaDor(campo: 'dorNoPeito' | 'irradiacao', valor: 'sim' | 'n
   if (campo === 'irradiacao') return { irradiacao: valor, localIrradiacao: undefined };
   return { dorNoPeito: valor, ...Object.fromEntries(CAMPOS_DOR.map((c) => [c, undefined])), localIrradiacao: undefined };
 }
+
+/** Etapa 4: os dois fatores são obrigatórios; Não sei é uma resposta válida. */
+export function errosFatores(r: Respostas): Erros {
+  const e: Erros = {};
+  for (const campo of ['hipertensao', 'diabetes'] as const) {
+    if (!['sim', 'nao', 'naosabe'].includes(r[campo] ?? '')) e[campo] = MSG.responda;
+  }
+  return e;
+}

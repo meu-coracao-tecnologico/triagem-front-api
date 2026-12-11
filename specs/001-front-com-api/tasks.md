@@ -50,3 +50,4 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 - T011 antes de T012 e T015. T015 antes de T016.
 - T017 depende da issue #2 do `triagem-api` (API publicada).
 - T019 e T020 dependem de T017.
+
