@@ -53,6 +53,11 @@ export const motion = {
 } as const;
 
 /** true quando a pessoa pediu menos movimento no sistema: pule as animações. */
+/** Tela larga: a capa repete o papel de lado e não se parte (mesmo valor do @media em telas/capa.css). */
+export function telaLarga(): boolean {
+  return typeof window !== 'undefined' && window.matchMedia('(min-aspect-ratio: 3/4)').matches;
+}
+
 export function movimentoReduzido(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }

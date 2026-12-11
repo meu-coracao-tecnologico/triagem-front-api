@@ -3,9 +3,12 @@
  * --c = fundo, --t = texto: papel no verde e no vermelho, tinta no amarelo.
  */
 
-.resultado-verde { --c: var(--cor-verde); --t: var(--cor-papel); }
-.resultado-amarelo { --c: var(--cor-amarelo); --t: var(--cor-tinta); }
-.resultado-vermelho { --c: var(--cor-vermelho); --t: var(--cor-papel); }
+.resultado-verde,
+body:has(.resultado-verde) { --c: var(--cor-verde); --t: var(--cor-papel); }
+.resultado-amarelo,
+body:has(.resultado-amarelo) { --c: var(--cor-amarelo); --t: var(--cor-tinta); }
+.resultado-vermelho,
+body:has(.resultado-vermelho) { --c: var(--cor-vermelho); --t: var(--cor-papel); }
 
 .resultado {
   background: var(--c);

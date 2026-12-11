@@ -10,7 +10,7 @@ import { Resultado } from './telas/Resultado';
 import { ResultadoTeste } from './telas/ResultadoTeste';
 import { Revisao } from './telas/Revisao';
 import { Sintomas } from './telas/Sintomas';
-import { movimentoReduzido, type Cenario } from './tokens';
+import { movimentoReduzido, telaLarga, type Cenario } from './tokens';
 import type { Respostas, ResultadoTriagem } from './tipos';
 import { menorDeIdade } from './validacao';
 
@@ -81,7 +81,8 @@ export default function App() {
       <Inicio
         aoIniciar={() => {
           setEtapa('perfil');
-          setCapaSaindo(!movimentoReduzido());
+          // Em tela larga o rasgo do papel não bate com os recortes da saída: troca direto
+          setCapaSaindo(!movimentoReduzido() && !telaLarga());
         }}
       />
     ),
