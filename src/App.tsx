@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom';
 import { Botao } from './componentes/Botao';
 import { NUMERO, type Etapa } from './etapas';
 import { EmConstrucao } from './telas/EmConstrucao';
+import { Fatores } from './telas/Fatores';
 import { Encerrado } from './telas/Encerrado';
 import { CapaSaindo, Inicio } from './telas/Inicio';
 import { Perfil } from './telas/Perfil';
@@ -94,7 +95,7 @@ export default function App() {
         aoCancelar={limparTudo}
       />
     ),
-    fatores: <EmConstrucao numero={NUMERO.fatores} titulo="Fatores de risco" issue={9} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} />,
+    fatores: <Fatores respostas={respostas} responder={responder} aoVoltar={() => setEtapa('sintomas')} aoContinuar={() => setEtapa('revisao')} aoCancelar={limparTudo} />,
     revisao: (
       // Provisório até a #10: só os três cenários, para chegar ao resultado.
       <EmConstrucao numero={NUMERO.revisao} titulo="Confira" issue={10} aoVoltar={() => setEtapa('fatores')}>
