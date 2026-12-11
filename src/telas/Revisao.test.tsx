@@ -5,7 +5,7 @@ import { Revisao } from './Revisao';
 
 const nada = () => {};
 const tela = (respostas: Respostas) => renderToStaticMarkup(
-  <Revisao respostas={respostas} aoEditar={nada} aoVoltar={nada} aoCancelar={nada} aoCenario={nada} />,
+  <Revisao respostas={respostas} aoEditar={nada} aoVoltar={nada} aoCancelar={nada} aoCenario={nada} aoResultado={nada} />,
 );
 
 describe('Revisão demonstrativa', () => {
