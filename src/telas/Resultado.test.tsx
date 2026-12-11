@@ -47,3 +47,13 @@ describe('Resultado dos cenários demonstrativos', () => {
     expect(t).toContain('Iniciar nova triagem');
   });
 });
+
+describe('Preparando o cenário: o coração muda para a cor do cenário', () => {
+  // Com duração de 1ms e step-end, o Chrome terminava a animação em 0,999… e o coração ficava ultramar.
+  test('a troca de cor é instantânea, presa ao fim por forwards', async () => {
+    const { readFileSync } = await import('node:fs');
+    const css = readFileSync(new URL('./resultado.css', import.meta.url), 'utf8');
+    expect(css).toMatch(/preparo-troca 0s var\(--cheio\) forwards/);
+    expect(css).toMatch(/@keyframes preparo-troca \{\s*to \{ background: var\(--c\);/);
+  });
+});
