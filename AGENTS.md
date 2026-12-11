@@ -23,8 +23,8 @@ O CI (`testes.yml`) confere formatação, lint, testes e build a cada push na `m
 - **Fonte de verdade**: PDF da Fase 2 v2.0 e escopo v3.0, resumidos em `.specify/memory/constitution.md` e `specs/`. Não crie nem "melhore" regra clínica; lacuna vira pergunta na issue, não código.
 - **Aviso em todo resultado**: nunca remova nem encurte os avisos de não diagnóstico, de 192 (SAMU) e de matriz sem validação.
 - **Nada é guardado**: sem banco, `localStorage`, `sessionStorage`, cookies, URL ou `console.log` com respostas.
-- **Participante vê só cenários manuais**: a Matriz v1 classifica apenas respostas fictícias nos testes da equipe.
-- **Modo teste**: o envio à API só existe com `VITE_MODO_TESTE=true`. Produção e demonstração usam `false`.
+- **Resultado automático só como teste**: o link oficial mostra o nível da API em modo teste (PM-03, 11/12/2026); o resultado sempre leva todos os avisos e nunca é diagnóstico.
+- **Modo teste**: o envio à API só existe com `VITE_MODO_TESTE=true`. A produção usa `true` desde 11/12/2026.
 - **`src/tipos.ts` é cópia** do contrato do `triagem-api`; não invente campo.
 - **Visual**: paleta, tipografia e marca vêm do guia de design em `docs/`; regras fixas na constituição (sem sombra, sem gradiente, sem emoji, raio até 4px, espaçamento múltiplo de 8px, hover de 120ms sem scale, focus com outline de 2px).
 - **Sem router e sem biblioteca de estado ou UI**: a etapa é um `useState` no `App.tsx`.

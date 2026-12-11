@@ -81,15 +81,15 @@ Como integrante da equipe, com `VITE_MODO_TESTE=true`, envio respostas fictícia
 
 ## Fora do escopo
 
-Classificação automática para participantes, login, histórico, analytics, PWA, aplicativo nativo, qualquer requisição de rede além da `triagem-api` em modo teste (Escopo 3.3).
+Login, histórico, analytics, PWA, aplicativo nativo, qualquer requisição de rede além da `triagem-api` em modo teste (Escopo 3.3).
 
 ## Clarificações
 
 ### Sessão 2026-12-09
 
-- P: O participante vê o nível calculado pela API? → R: Não. Vê só o cenário escolhido manualmente na revisão; o nível da API aparece só no modo teste (Fase 2, 1.4).
+- P: O participante vê o nível calculado pela API? → R: Em 09/12, não. Em 11/12/2026 a equipe mudou (PM-03): o link oficial roda em modo teste e mostra o nível da API com todos os avisos; os cenários manuais continuam na revisão.
 - P: Quais opções de sexo? → R: A Fase 2 só diz "opções disponíveis no formulário". A equipe fechou a lista na issue #6 em 09/12/2026: Masculino, Feminino e Prefiro não dizer. O campo é obrigatório e não muda o nível (a matriz só exige texto preenchido).
 - P: O texto de cada cenário vem de onde? → R: Da coluna "Orientação proposta" da tabela 3.4, mais o aviso de não diagnóstico e 192.
-- P: Ligar o modo teste em produção? → R: Não. Produção com `VITE_MODO_TESTE=false`; testes em preview ou local (issue #15).
+- P: Ligar o modo teste em produção? → R: Sim, desde 11/12/2026 (PM-03). Antes era `false` (issue #15).
 - P: Pode usar biblioteca de componentes ou de estado? → R: Não. React com `useState` resolve seis etapas; CSS próprio com os tokens de `src/index.css`.
 - P: Precisa funcionar sem internet? → R: Não nesta versão; é requisito opcional só do plano B.

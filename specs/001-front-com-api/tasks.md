@@ -36,7 +36,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 
 ## Fase 5: Publicação e qualidade
 
-- [x] T017 Publicar na Vercel com `VITE_MODO_TESTE=false`; testes da equipe com `true` rodam localmente, porque o CORS da API bloqueia o preview (#15)
+- [x] T017 Publicar na Vercel (#15); desde 11/12/2026 a produção usa `VITE_MODO_TESTE=true` (PM-03)
 - [x] T018 [P] Checklist LGPD e plano de testes em `docs/plano-de-testes.md` (#16)
 - [ ] T019 [P] Testes em pelo menos 3 modelos de celular (#17)
 - [ ] T020 [P] Teste de usabilidade mobile (#18)
