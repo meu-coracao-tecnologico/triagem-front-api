@@ -43,6 +43,7 @@ Animações e layout de cada tela seguem as seções 7 e 8 do guia: stop motion 
 - [ ] T021 Documentação de limitações e riscos (#19): `docs/limitacoes-e-riscos.md`; falta o resultado dos testes em celulares e de usabilidade
 - [ ] T022 Relatório final e termo de encerramento (#20)
 - [ ] T023 Ensaio geral e apresentação (#21)
+- [x] T024 Prettier no CI e lint sem aviso, com os comandos no AGENTS.md e no README (#45)
 
 ## Dependências
 
