@@ -55,6 +55,6 @@ describe('Preparando o cenário: o coração muda para a cor do cenário', () =>
     const { readFileSync } = await import('node:fs');
     const css = readFileSync(new URL('./resultado.css', import.meta.url), 'utf8');
     expect(css).toMatch(/preparo-troca 0s var\(--cheio\) forwards/);
-    expect(css).toMatch(/@keyframes preparo-troca \{\s*to \{ background: var\(--c\);/);
+    expect(css).toMatch(/@keyframes preparo-troca \{\s*to \{\s*background: var\(--c\);/);
   });
 });

@@ -4,11 +4,20 @@
  */
 
 .resultado-verde,
-body:has(.resultado-verde) { --c: var(--cor-verde); --t: var(--cor-papel); }
+body:has(.resultado-verde) {
+  --c: var(--cor-verde);
+  --t: var(--cor-papel);
+}
 .resultado-amarelo,
-body:has(.resultado-amarelo) { --c: var(--cor-amarelo); --t: var(--cor-tinta); }
+body:has(.resultado-amarelo) {
+  --c: var(--cor-amarelo);
+  --t: var(--cor-tinta);
+}
 .resultado-vermelho,
-body:has(.resultado-vermelho) { --c: var(--cor-vermelho); --t: var(--cor-papel); }
+body:has(.resultado-vermelho) {
+  --c: var(--cor-vermelho);
+  --t: var(--cor-papel);
+}
 
 .resultado {
   background: var(--c);
