@@ -110,6 +110,28 @@ body:has(.resultado) {
   font-size: 15px;
 }
 
+/* Retorno da API: avisos integrais antes da orientação, sem animação de cenário. */
+.resultado-teste .aviso,
+.encerrado .aviso {
+  border-color: currentColor;
+}
+.criterios-teste {
+  margin-top: var(--esp-3);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.criterios-teste h2 {
+  margin: 0 0 var(--esp-1);
+  font-size: 16px;
+}
+.criterios-teste ul {
+  margin: 0;
+  padding-left: var(--esp-3);
+}
+.criterios-teste li + li {
+  margin-top: var(--esp-1);
+}
+
 /* Preparando o cenário: 12 quadros por segundo, tempos da seção 11 do guia */
 .preparo {
   --encher: var(--dur-encher);
@@ -229,3 +251,4 @@ body:has(.resultado) {
   88.89% { transform: translateY(calc(0.7 * (-100% - 45vw))); }
   100% { transform: translateY(calc(1 * (-100% - 45vw))); }
 }
+
