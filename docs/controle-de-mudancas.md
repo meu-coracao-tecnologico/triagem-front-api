@@ -8,6 +8,7 @@ Registro dos pedidos de mudança do projeto *Meu Coração é Tecnológico*, con
 |---|---|---|---|
 | PM-01 | 09/12/2026 | Saída da Enfermagem: Matriz v1 só como meio de teste | Submetido ao docente com o escopo v3.0; docente ciente |
 | PM-02 | 09/12/2026 | Versão com back-end, mantendo a original como plano B | Submetido ao docente com o escopo v3.0; docente ciente |
+| PM-03 | 11/12/2026 | Link oficial mostra o resultado automático em modo teste | Aplicado em 11/12/2026; falta comunicar ao docente |
 
 ## PM-01: Matriz v1 só como meio de teste
 
@@ -32,6 +33,19 @@ Registro dos pedidos de mudança do projeto *Meu Coração é Tecnológico*, con
   - Back-end guardar respostas por engano (logs, cache ou banco): API sem banco, sem registro do conteúdo das requisições e com um teste que confirma isso.
   - Participante tomar o resultado como diagnóstico: aviso fixo, cenários manuais e Matriz v1 restrita a testes.
   - Back-end não aceito ou atrasado: a versão original segue como plano B.
+
+## PM-03: Resultado automático no link oficial
+
+- **Origem:** decisão da equipe em 11/12/2026.
+- **Mudança:** o link oficial (https://meu-coracao-tecnologico.vercel.app) passa a rodar com `VITE_MODO_TESTE=true`. Depois da revisão, o participante pode enviar as respostas à `triagem-api` e ver o nível calculado pela Matriz v1. Os cenários manuais continuam na revisão.
+- **Revoga em parte:** o PM-01 (participante via só cenários manuais) e o limite do PM-02 (produção sem envio à API).
+- **Requisitos afetados:** RF02, RF03 e RF04 voltam a ser exibidos pelo nível calculado; RNF03 continua: todo resultado mostra o aviso de teste, o de não diagnóstico, o de matriz sem validação e o 192.
+- **Impacto no prazo:** nenhum. A tela de resultado do modo teste já existia.
+- **Impacto no esforço:** baixo. Variáveis na Vercel e a API aceitando os dois endereços do front (`triagem-api` PR #13).
+- **Riscos e resposta:**
+  - Participante tomar o nível como diagnóstico: faixa de teste, rótulo "Modo teste da equipe" e os três avisos em todo resultado.
+  - O texto do aviso da matriz ainda diz que ela serve para testes da equipe com respostas fictícias; mudar o texto é decisão da equipe.
+  - Voltar atrás: `VITE_MODO_TESTE=false` e novo deploy.
 
 ## Comunicação ao docente
 

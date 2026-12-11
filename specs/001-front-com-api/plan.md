@@ -22,7 +22,7 @@ SPA em React + TypeScript (Vite) com as seis etapas da Fase 2. Estado só em mem
 |---|---|
 | I. Fase 2 é a fonte | Perguntas, opções e textos copiados das seções 1.2, 3.2, 3.3 e 3.4 |
 | II. Não é diagnóstico | Faixa de teste em todas as etapas e avisos em todo resultado |
-| III. Cenários manuais | Resultado do participante vem da escolha na revisão |
+| III. Resultado automático só como teste | Nível da API com todos os `avisos`; cenários manuais seguem na revisão |
 | IV. Nada é guardado | `useState` + `limparTudo()`; nada de storage, cookie ou URL |
 | V. Simples | Sem router, sem biblioteca de estado ou de UI |
 | VI. Teste antes | Testes do cliente da API e do descarte |

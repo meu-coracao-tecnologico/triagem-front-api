@@ -2,7 +2,7 @@
 
 Front da versão **com back-end** do projeto *Meu Coração é Tecnológico* (FAMETRO, Unidade Cachoeirinha), em **React + TypeScript** (Vite), publicado na **Vercel**.
 
-Para participantes, o app mostra só os cenários demonstrativos escolhidos manualmente, como no fluxograma da Fase 2. Para testes da equipe, com respostas fictícias, o modo teste envia as respostas à API (`triagem-api`) e mostra o nível devolvido.
+No link oficial, https://meu-coracao-tecnologico.vercel.app, o modo teste está ligado: o app envia as respostas à API (`triagem-api`) e mostra o nível devolvido, sempre com os avisos de teste, de não diagnóstico e do 192. Os cenários demonstrativos escolhidos manualmente continuam na revisão.
 
 > **Somente para teste. Não use para diagnóstico.**
 > A Matriz de Decisão v1 não tem validação de profissional de saúde (a Enfermagem não participa mais do projeto). Esta versão serve só para a equipe validar o fluxo e as regras. Todas as telas mostram a faixa "Versão de teste. Não use para diagnóstico.", e a tela de resultado mostra todos os textos de `avisos` que a API devolve.
@@ -67,14 +67,14 @@ src/index.css     tokens de cor, fonte e espaçamento
 ## Deploy na Vercel
 
 1. Na Vercel, **Add New → Project** e importe `meu-coracao-tecnologico/triagem-front-api`. O preset **Vite** é detectado sozinho.
-2. Em **Environment Variables**, defina `VITE_API_URL` com o endereço da API publicada e `VITE_MODO_TESTE` (`false` na demonstração).
+2. Em **Environment Variables**, defina `VITE_API_URL` com o endereço da API publicada e `VITE_MODO_TESTE` (`true` no link oficial desde 11/12/2026).
 3. No projeto da API, coloque o endereço deste front em `CORS_ORIGEM`.
 
-Publicado em https://triagem-front-api.vercel.app, com `VITE_API_URL=https://triagem-api.vercel.app` e `VITE_MODO_TESTE=false` em Production e Preview. Conferido em 09/12/2026 num celular de 320px: a página abre sem rolagem lateral, não grava cookie nem storage e não chama nenhum outro endereço.
+Publicado em https://meu-coracao-tecnologico.vercel.app (link oficial) e https://triagem-front-api.vercel.app (mesmo deploy), com `VITE_API_URL=https://triagem-api.vercel.app` e `VITE_MODO_TESTE=true` em Production e Preview desde 11/12/2026. A API aceita os dois endereços em `CORS_ORIGEM`. Conferido em 11/12/2026 no link oficial: triagem completa chega ao nível da API com todos os avisos. A página não grava cookie nem storage e só chama a `triagem-api`.
 
 Push na `main` publica a produção; as outras branches geram um preview. Mudou variável, refaça o deploy (o Vite embute o valor no build).
 
-**Testes da equipe com a API:** rode localmente com `VITE_MODO_TESTE=true` (veja Como rodar). Um preview com `true` não serve hoje: a API de produção só aceita o endereço de produção do front em `CORS_ORIGEM`, então ela bloqueia o endereço do preview.
+**Previews:** a API de produção só aceita os endereços de produção do front em `CORS_ORIGEM`, então o envio falha num preview. Para testar uma branch com a API, rode localmente (veja Como rodar).
 
 ## Como contribuir
 

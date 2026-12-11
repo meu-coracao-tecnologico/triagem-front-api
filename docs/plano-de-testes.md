@@ -78,7 +78,8 @@ Fatores de risco (#9), a revisão definitiva (#10) e o modo teste (#11 e #13) ai
 | CF17 | Revisão: editar uma resposta | Volta à pergunta e a alteração aparece no resumo |
 | CF18 | Modo teste local (`VITE_MODO_TESTE=true`): enviar para a API | Estado "Enviando..." e resultado com nível, orientação, critérios e todos os `avisos` |
 | CF19 | Modo teste com a API desligada | Mensagem de erro direta, sem perder as respostas da tela |
-| CF20 | Produção (`VITE_MODO_TESTE=false`) | Botão de envio à API não existe |
+| CF20 | Build com `VITE_MODO_TESTE=false` | Botão de envio à API não existe |
+| CF21 | Link oficial (modo teste ligado): triagem até o envio | Nível da API com os três avisos e, em amarelo e vermelho, o botão do 192 |
 
 ## 4. Casos de teste da Matriz v1
 

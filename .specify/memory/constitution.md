@@ -1,6 +1,6 @@
 # Constituição do triagem-front-api
 
-Front da versão com back-end do *Meu Coração é Tecnológico*, em React e TypeScript. Para participantes, mostra cenários escolhidos manualmente; no modo teste da equipe, envia respostas fictícias à `triagem-api`.
+Front da versão com back-end do *Meu Coração é Tecnológico*, em React e TypeScript. No link oficial, com o modo teste ligado, envia as respostas à `triagem-api` e mostra o nível devolvido, sempre com todos os avisos. Os cenários manuais continuam na revisão.
 
 ## Princípios
 
@@ -12,9 +12,9 @@ Regras, fluxo e textos clínicos vêm do PDF da Fase 2 v2.0 e do escopo v3.0. On
 
 Toda tela de resultado e toda saída da Matriz v1 avisa que o sistema não emite diagnóstico, que a matriz não tem validação de profissional de saúde e que serve só como meio de teste. Em emergência, 192 (SAMU).
 
-### III. Participante vê só cenários manuais
+### III. Resultado automático só como teste, sempre com os avisos
 
-Na demonstração, o resultado é um cenário escolhido manualmente (verde, amarelo ou vermelho), sem relação com as respostas. A classificação automática pela Matriz v1 existe só nos testes da equipe, com respostas fictícias.
+Desde 11/12/2026 (PM-03), o link oficial mostra o nível calculado pela Matriz v1 em modo teste, com todos os textos de `avisos` da API, o 192 e a faixa "Versão de teste". Os três cenários escolhidos manualmente continuam disponíveis na revisão. O resultado nunca é apresentado como diagnóstico.
 
 ### IV. Nada é guardado (RNF02, LGPD)
 
@@ -32,9 +32,9 @@ Regra da matriz só muda com teste que a cobre. O critério do escopo é 100% do
 
 Sem sombras (hierarquia por contraste de fundo e borda sólida de 1px); sem gradientes, glassmorphism ou emojis; cantos de no máximo 4px; espaçamentos múltiplos de 8px; texto alinhado à esquerda; fonte monoespaçada em números, idades e etapas; cor de destaque em até 10% da tela, e verde/amarelo/vermelho só no resultado; hover seco de 120ms ease-out sem scale; focus com outline de 2px na cor de destaque e offset de 2px; mensagens de erro em linguagem direta. Paleta, tipografia e marca seguem o guia de design e branding em `docs/`.
 
-### VIII. Modo teste desligado por padrão
+### VIII. Modo teste por variável
 
-O envio para a API só existe com `VITE_MODO_TESTE=true`, em ambiente de teste da equipe. Produção e demonstração usam `false`. Nenhuma outra requisição de rede sai do front.
+O envio para a API só existe com `VITE_MODO_TESTE=true`. Desde 11/12/2026 (PM-03) a produção usa `true`; `false` volta aos cenários manuais sem rede. Nenhuma outra requisição de rede sai do front.
 
 ## Fluxo de trabalho
 
